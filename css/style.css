@@ -949,3 +949,14 @@ nav ul{
         font-size: 32px;
     }
 }
+
+/* Rodapé no fim da página do mapa */
+.pagina-mapa {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.pagina-mapa .chamada-footer {
+    margin-top: auto;
+}
