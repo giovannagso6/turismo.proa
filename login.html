@@ -6,6 +6,7 @@
     <title>Login</title>
     
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
     <style>
         * {
@@ -141,14 +142,7 @@
     </form>
 
     <script>
-        // Menu hamburger
-        const botao = document.getElementById("menu-toggle");
-        const menu = document.getElementById("menu");
-
-        botao.addEventListener("click", () => {
-            const aberto = menu.classList.toggle("aberto");
-            botao.setAttribute("aria-expanded", aberto);
-        });
+        // O menu hamburger agora é controlado pelo js/script.js
 
         // Login
         document.getElementById("form-login").addEventListener("submit", (e) => {
@@ -165,5 +159,11 @@
             }
         });
     </script>
+    <!-- Botão do modo noturno -->
+    <button type="button" id="btn-tema" class="btn-tema" aria-label="Ativar modo noturno">
+        <i class="fa-solid fa-moon"></i>
+    </button>
+
+    <script src="js/script.js"></script>
 </body>
 </html>

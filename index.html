@@ -1,4 +1,4 @@
-<!-- <!DOCTYPE html>-->
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
@@ -7,11 +7,16 @@
     <title>VivaSP | Início</title>
     
     <!-- Estilos CSS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/inicio.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     
 
 </head>
+<body class="pagina-inicio">
 
     <!-- mapa -->
      <div class="mapBox"></div>
@@ -19,61 +24,50 @@
     <!-- CABEÇALHO & NAVEGAÇÃO PRINCIPAL -->
 
     <header class="header">
-         <button class="menu-toggle" id="menu-toggle"
-            aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
-      ☰
-    </button>
         <div class="header-container">
             <!-- Logo VivaSP -->
-            <a href="#" class="logo" aria-label="VivaSP Página Inicial">
+            <a href="index.html" class="logo" aria-label="VivaSP Página Inicial">
                 <span class="logo-viva">Viva</span><span class="logo-sp">SP</span>
             </a>
 
             <!-- Menu de Navegação -->
-            <nav class="nav-menu" aria-label="Navegação principal">
+            <nav class="nav-menu" id="menu" aria-label="Navegação principal">
                 <ul class="nav-list">
-                    <li class="nav-item active">
-                        <span class="nav-dot" aria-hidden="true"></span>
-                         
-                        <li class="nav-item">
-                        <a href="login.html">Login</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a href="index.html">Inicio</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a href="sobre.html">Sobre</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="eventos.html">Eventos</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="rotas.html">Rotas</a>
-                    </li>
-                     <li class="nav-item">
-                        <a href="mapa.html">Mapa</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="contatos.html">Contatos</a>
-                    </li>
-                    
+                    <li class="nav-item"><a href="login.html">Login</a></li>
+                    <li class="nav-item"><a href="index.html" aria-current="page">Início</a></li>
+                    <li class="nav-item"><a href="sobre.html">Sobre</a></li>
+                    <li class="nav-item"><a href="eventos.html">Eventos</a></li>
+                    <li class="nav-item"><a href="rotas.html">Rotas</a></li>
+                    <li class="nav-item"><a href="mapa.html">Mapa</a></li>
+                    <li class="nav-item"><a href="contatos.html">Contatos</a></li>
                 </ul>
             </nav>
+
+            <div class="header-acoes">
+                <!-- Botão do modo noturno -->
+                <button type="button" id="btn-tema" class="btn-tema" aria-label="Ativar modo noturno">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+
+                <button type="button" class="menu-toggle" id="menu-toggle"
+                        aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">☰</button>
+            </div>
         </div>
     </header>
-<body>
     <main>
         <!-- (Banner Principal com Busca e Filtro) -->
 
         <section id="inicio" class="section">
+            <div class="banner-fotos" id="banner-fotos" aria-hidden="true"></div>
             <div class="overlay"></div>
+            <button type="button" id="banner-pausa" class="banner-pausa" aria-label="Pausar fotos do banner">
+                <i class="fa-solid fa-pause" aria-hidden="true"></i>
+            </button>
             <div class="container">
                 <span class="tag">Vivendo com a viagem certa</span>
 
                 <h1 class="title">
-                    Descubra o brasil <br>com rotas acessiveis para todos
+                    Descubra o Brasil <br>com rotas <span class="destaque">acessíveis</span> para todos
                 </h1>
 
                 <p class="description">
@@ -117,114 +111,207 @@
                         <div class="filter-chips">
                             <button type="button" class="chip">Passeios gratuitos</button>
                             <button type="button" class="chip">Trilhas e Cachoeiras</button>
-                            <button type="button" class="chip">Cidades &amp; Historia</button>
+                            <button type="button" class="chip">Cidades &amp; História</button>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
-        <section class="aventuras">
+        <!-- Carrossel -->
+        <section class="carrossel" id="carrossel" aria-roledescription="carrossel" aria-labelledby="carrossel-titulo">
+            <div class="carrossel-topo">
+                <h2 id="carrossel-titulo">São Paulo <span class="gradiente">em imagens</span></h2>
 
-    <div class="conteudoaventuras">
+                <div class="carrossel-botoes">
+                    <button type="button" id="carrossel-pausa" aria-label="Pausar carrossel"><i class="fa-solid fa-pause" aria-hidden="true"></i></button>
+                    <button type="button" id="carrossel-anterior" aria-label="Imagem anterior"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+                    <button type="button" id="carrossel-proximo" aria-label="Próxima imagem"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+                </div>
+            </div>
 
-        <h2>Você importa. Suas
-            <span class="gradiente">Aventuras também.</span>
-        </h2>
+            <ul class="carrossel-trilho" id="carrossel-trilho" tabindex="0" aria-label="Fotos de São Paulo">
+                <li class="slide">
+                    <a href="rotas.html">
+                        <img src="img/carrossel/masp.webp" width="820" height="430" alt="Fachada do MASP na Avenida Paulista">
+                        <div class="slide-texto">
+                            <h3>MASP</h3>
+                            <p>Arte e arquitetura na Avenida Paulista</p>
+                        </div>
+                    </a>
+                </li>
+                <li class="slide">
+                    <a href="rotas.html">
+                        <img src="img/carrossel/ibirapuera.webp" width="1400" height="1050" alt="Marquise e gramado do Parque Ibirapuera">
+                        <div class="slide-texto">
+                            <h3>Parque Ibirapuera</h3>
+                            <p>Natureza, lazer e cultura no mesmo lugar</p>
+                        </div>
+                    </a>
+                </li>
+                <li class="slide">
+                    <a href="rotas.html">
+                        <img src="img/carrossel/catedral-da-se.webp" width="1438" height="1500" alt="Catedral da Sé vista entre as palmeiras da praça" loading="lazy">
+                        <div class="slide-texto">
+                            <h3>Catedral da Sé</h3>
+                            <p>Um cartão-postal neogótico no centro</p>
+                        </div>
+                    </a>
+                </li>
+                <li class="slide">
+                    <a href="rotas.html">
+                        <img src="img/carrossel/beco-do-batman.webp" width="1500" height="1125" alt="Muro grafitado no Beco do Batman" loading="lazy">
+                        <div class="slide-texto">
+                            <h3>Beco do Batman</h3>
+                            <p>Galeria de arte urbana a céu aberto</p>
+                        </div>
+                    </a>
+                </li>
+                <li class="slide">
+                    <a href="rotas.html">
+                        <img src="img/carrossel/mercado-municipal.webp" width="1500" height="1000" alt="Fachada iluminada do Mercado Municipal à noite" loading="lazy">
+                        <div class="slide-texto">
+                            <h3>Mercado Municipal</h3>
+                            <p>Os sabores tradicionais do Mercadão</p>
+                        </div>
+                    </a>
+                </li>
+                <li class="slide">
+                    <a href="rotas.html">
+                        <img src="img/carrossel/jardim-botanico.webp" width="1400" height="933" alt="Entrada do Jardim Botânico de São Paulo" loading="lazy">
+                        <div class="slide-texto">
+                            <h3>Jardim Botânico</h3>
+                            <p>Trilhas, lagos e tranquilidade</p>
+                        </div>
+                    </a>
+                </li>
+            </ul>
 
-        <h3>Descobrir novos lugares</h3>
-
-        <p>
-            São Paulo está repleta de destinos incríveis para serem
-            explorados. Conheça pontos turísticos, lugares escondidos
-            e atrações que tornam cada passeio uma experiência especial.
-        </p>
-
-        <h3>Viver novas experiências</h3>
-
-        <p>
-            De eventos culturais a parques, museus e espaços de lazer,
-            existem inúmeras possibilidades para aproveitar seu tempo
-            livre. Descubra atividades que combinam com seus gostos
-            e interesses.
-        </p>
-
-        <h3>Conectar-se com a cultura local</h3>
-
-        <p>
-            Explore a diversidade de São Paulo, conheça sua história,
-            gastronomia e tradições. Cada região possui características
-            únicas e novas experiências para compartilhar.
-        </p>
-
-    </div>
-
-    <div class="imagemaventuras">
-        <img src="im" alt="Pessoa conhecendo São Paulo">
-    </div>
-
-</section>
-
-
-<!-- TERCEIRA SEÇÃO -->
-<section class="explore">
-
-    <div class="conteudoexplore">
-
-        <h3 class="gradiente">Explore novos ambientes</h3>
-
-        <h4>
-            Navegue pelas rotas disponíveis e descubra
-            novas possibilidades para suas aventuras.
-        </h4>
-        <a href="rotas.html">
-        <button class="fundogradiente">Conheça as rotas</button></a>
-
-    </div>
-
-    <div class="imagemexplore">
-        <img src="img/sua-imagem3.png" alt="Paisagem de São Paulo">
-    </div>
-
-</section>
-        <section class="avaliacoes">
-          <h2>Ferramentas essenciais</h2>
-          <h3>Comente e salve rotas ou eventos
-            que você goste
-            para que possamos entender
-             quais são os melhores lugares,
-             para você não fique que fora.
-          </h3>
-
-        <div class="img-avalie"><img src="" alt=""></div>
-         
-        <div class="avalie">
-            <p>Maria da Silva-23/11/2026</p>
-            <h3>Avalição do Natal do Ibira</h3>
-            
-            <p>Se você está procurando um lugar,para
-            experimentar a magia do natal com sua família, este é o evento
-            perfeito para você,pois reuni atrações que encantam a todos.
-            </p>
-
-            
-         </div>
-
-
-          <div class="avalie">
-            <p>Alexandro Rodrigues -26/11/2026</p>
-            <h3>Avalição do Vai de roteiro no Mercadão</h3>
-            
-            <p>Este é um ótimo evento,pois tem variedade de alimentos e reúne lojas de carnes, 
-                especiarias, hortifruti, além de opções gastronômicas das
-                 quais se destacam os famosos sanduíches de mortadela e pastel de bacalhau..
-            </p>
-        
-         </div>
-
+            <div class="carrossel-bolinhas" id="carrossel-bolinhas"></div>
         </section>
 
-    
-       <div class="chamada-footer">
+        <!-- Aventuras -->
+        <section class="aventuras">
+            <div class="imagemaventuras">
+                <img src="img/carrossel/mural-beco.webp" width="1360" height="1020" loading="lazy" alt="Rua com murais coloridos no Beco do Batman">
+            </div>
+
+            <div class="conteudoaventuras">
+                <h2>Você importa. Suas <span class="gradiente">aventuras também.</span></h2>
+
+                <ul class="lista-aventuras">
+                    <li>
+                        <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i>
+                        <div>
+                            <h3>Descobrir novos lugares</h3>
+                            <p>
+                                São Paulo está repleta de destinos incríveis para serem
+                                explorados. Conheça pontos turísticos, lugares escondidos
+                                e atrações que tornam cada passeio uma experiência especial.
+                            </p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-masks-theater" aria-hidden="true"></i>
+                        <div>
+                            <h3>Viver novas experiências</h3>
+                            <p>
+                                De eventos culturais a parques, museus e espaços de lazer,
+                                existem inúmeras possibilidades para aproveitar seu tempo
+                                livre. Descubra atividades que combinam com seus gostos
+                                e interesses.
+                            </p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-people-group" aria-hidden="true"></i>
+                        <div>
+                            <h3>Conectar-se com a cultura local</h3>
+                            <p>
+                                Explore a diversidade de São Paulo, conheça sua história,
+                                gastronomia e tradições. Cada região possui características
+                                únicas e novas experiências para compartilhar.
+                            </p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- TERCEIRA SEÇÃO -->
+        <section class="explore">
+            <div class="conteudoexplore">
+                <h2>Explore novos ambientes</h2>
+                <p>
+                    Navegue pelas rotas disponíveis e descubra
+                    novas possibilidades para suas aventuras.
+                </p>
+                <a class="botao-rotas" href="rotas.html">Conheça as rotas <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+
+            <div class="imagemexplore">
+                <img src="img/carrossel/ibirapuera.webp" width="1400" height="1050" loading="lazy" alt="Parque Ibirapuera em um dia de sol">
+            </div>
+        </section>
+
+        <!-- Avaliações -->
+        <section class="avaliacoes">
+            <div class="avaliacoes-topo">
+                <h2>Ferramentas <span class="gradiente">essenciais</span></h2>
+                <p>
+                    Comente e salve rotas ou eventos que você gosta, para que possamos
+                    entender quais são os melhores lugares e você não fique de fora.
+                </p>
+            </div>
+
+            <div class="avaliacoes-lista">
+
+                <article class="avaliacao">
+                    <div class="avaliacao-autor">
+                        <span class="avatar" aria-hidden="true">MS</span>
+                        <div>
+                            <strong>Maria da Silva</strong>
+                            <time datetime="2026-11-23">23/11/2026</time>
+                        </div>
+                    </div>
+
+                    <div class="estrelas" aria-label="Nota 5 de 5">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+
+                    <h3>Natal do Ibirapuera</h3>
+                    <p>
+                        Se você está procurando um lugar para experimentar a magia do Natal
+                        com sua família, este é o evento perfeito, pois reúne atrações que
+                        encantam a todos.
+                    </p>
+                </article>
+
+                <article class="avaliacao">
+                    <div class="avaliacao-autor">
+                        <span class="avatar" aria-hidden="true">AR</span>
+                        <div>
+                            <strong>Alexandro Rodrigues</strong>
+                            <time datetime="2026-11-26">26/11/2026</time>
+                        </div>
+                    </div>
+
+                    <div class="estrelas" aria-label="Nota 4 de 5">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i>
+                    </div>
+
+                    <h3>Vai de roteiro no Mercadão</h3>
+                    <p>
+                        Ótimo evento! Tem variedade de alimentos e reúne lojas de carnes,
+                        especiarias e hortifrúti, além dos famosos sanduíches de mortadela
+                        e pastel de bacalhau.
+                    </p>
+                </article>
+
+            </div>
+        </section>
+</main>
+
+<div class="chamada-footer">
     <p>
         Fique por dentro de tudo que ainda está por vir no
         <strong>Viva <em class="sp">SP!</em></strong> ferramentas ainda virão
@@ -240,7 +327,7 @@
         <h2>VIVA SP</h2>
         <p>Vivendo com a viagem certa</p></div>
 
-       <div class="redes-sociais-footer">
+        <div class="redes-sociais-footer">
 
     <!-- Instagram -->
     <a href="https://www.instagram.com/vivasp.platform/" target="_blank">
@@ -257,6 +344,7 @@
         <i class="fa-brands fa-github"></i>
     </a>
 
+</div>
         <p class="copyright">Copyright © 2026 VivaSP</p>
     </div>
 
@@ -291,10 +379,12 @@
 
 </footer>
 
-        
+    <!-- Botão de voltar ao topo -->
+    <button type="button" id="btn-topo" class="btn-topo" aria-label="Voltar ao topo">
+        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+    </button>
 
     <script src="js/script.js"></script>
+    <script src="js/inicio.js"></script>
 </body>
 </html>
-
-  
