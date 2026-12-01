@@ -39,429 +39,7 @@ html.dark {
 * {
   box-sizing: border-box;
 }
-/* =========================================
-   PÁGINA SOBRE - VIVASP
-   Paleta: branco, roxo, rosa e amarelo
-========================================= */
 
-:root {
-    --rosa: #C24F7E;
-    --roxo: #33317C;
-    --amarelo: #F7CA75;
-    --fundo: #FFFFFF;
-    --roxo-escuro: #17172B;
-    --texto: #333333;
-    --texto-secundario: #666666;
-}
-
-
-/* =========================================
-   SEÇÃO SOBRE O PROJETO
-========================================= */
-
-.sobrenos {
-    background-color: var(--fundo);
-    color: var(--texto);
-
-    max-width: 1100px;
-    width: 90%;
-
-    margin: 60px auto;
-    padding: 50px;
-
-    border-radius: 20px;
-
-    box-shadow: 0 5px 25px rgba(51, 49, 124, 0.08);
-}
-
-
-/* TÍTULO PRINCIPAL */
-
-.sobrenos h1 {
-    color: var(--roxo);
-
-    font-size: 36px;
-    text-align: center;
-
-    margin-bottom: 10px;
-}
-
-
-/* SUBTÍTULO */
-
-.sobrenos h2 {
-    color: var(--rosa);
-
-    font-size: 25px;
-    text-align: center;
-
-    margin-bottom: 30px;
-}
-
-
-/* IMAGEM / LOGO */
-
-.sobrenos img {
-    max-width: 180px;
-    height: auto;
-
-    display: block;
-    margin: 20px auto;
-}
-
-/* Esconde imagem enquanto o src estiver vazio */
-
-.sobrenos img[src=""] {
-    display: none;
-}
-
-
-/* PARÁGRAFOS */
-
-.sobrenos p {
-    color: var(--texto-secundario);
-
-    font-size: 16px;
-    line-height: 1.8;
-
-    margin-bottom: 20px;
-
-    text-align: justify;
-}
-
-
-/* TÍTULOS: MISSÃO, VISÃO E PROJETO */
-
-.sobrenos h3 {
-    color: var(--roxo);
-
-    font-size: 22px;
-
-    margin-top: 30px;
-    margin-bottom: 12px;
-
-    padding-left: 12px;
-
-    border-left: 5px solid var(--rosa);
-}
-
-
-/* FRASE FINAL */
-
-.sobrenos strong {
-    color: var(--rosa);
-
-    display: block;
-
-    text-align: center;
-
-    font-size: 19px;
-
-    margin-top: 30px;
-}
-
-
-/* =========================================
-   SEÇÃO CONHEÇA A EQUIPE
-========================================= */
-
-/* Seleciona a section que vem logo após
-   a seção .sobrenos */
-
-.sobrenos + section {
-    width: 90%;
-    max-width: 1200px;
-
-    margin: 80px auto;
-
-    display: grid;
-
-    grid-template-columns: repeat(3, 1fr);
-
-    gap: 30px;
-}
-
-
-/* TÍTULO DA EQUIPE */
-
-.sobrenos + section > h1 {
-    grid-column: 1 / -1;
-
-    color: var(--roxo);
-
-    font-size: 36px;
-    text-align: center;
-
-    margin-bottom: 20px;
-}
-
-
-/* =========================================
-   CARDS DOS DESENVOLVEDORES
-========================================= */
-
-.dev {
-    background-color: var(--roxo);
-    color: var(--fundo);
-
-    padding: 30px 20px;
-
-    text-align: center;
-
-    border-radius: 18px;
-
-    border-bottom: 5px solid var(--rosa);
-
-    box-shadow: 0 5px 15px rgba(51, 49, 124, 0.12);
-
-    transition: transform 0.3s ease,
-                box-shadow 0.3s ease;
-}
-
-
-/* EFEITO AO PASSAR O MOUSE */
-
-.dev:hover {
-    transform: translateY(-8px);
-
-    box-shadow: 0 12px 25px rgba(194, 79, 126, 0.22);
-}
-
-
-/* REMOVE O CARD VAZIO QUE EXISTE NO SEU HTML */
-
-.dev:empty {
-    display: none;
-}
-
-
-/* =========================================
-   FOTOS DOS INTEGRANTES
-========================================= */
-
-.dev img {
-    width: 130px;
-    height: 130px;
-
-    object-fit: cover;
-
-    border-radius: 50%;
-
-    border: 4px solid var(--amarelo);
-
-    margin: 0 auto 20px;
-
-    transition: transform 0.3s ease;
-}
-
-
-/* ZOOM LEVE NA FOTO */
-
-.dev:hover img {
-    transform: scale(1.05);
-}
-
-
-/* ESCONDE IMAGENS SEM FOTO */
-
-.dev img[src=""] {
-    display: none;
-}
-
-
-/* =========================================
-   NOME DOS INTEGRANTES
-========================================= */
-
-.dev h3 {
-    color: var(--amarelo);
-
-    font-size: 21px;
-
-    margin-bottom: 12px;
-}
-
-
-/* =========================================
-   CARGOS
-========================================= */
-
-.dev p {
-    color: var(--fundo);
-
-    font-size: 15px;
-    line-height: 1.5;
-
-    margin-bottom: 5px;
-}
-
-
-/* =========================================
-   ÍCONES LINKEDIN E GITHUB
-========================================= */
-
-.social-icons {
-    display: flex;
-
-    justify-content: center;
-    align-items: center;
-
-    gap: 15px;
-
-    margin-top: 20px;
-}
-
-
-/* BOTÕES DOS ÍCONES */
-
-.social-icons a {
-    background-color: var(--fundo);
-    color: var(--roxo);
-
-    width: 42px;
-    height: 42px;
-
-    display: flex;
-
-    justify-content: center;
-    align-items: center;
-
-    border-radius: 50%;
-
-    font-size: 20px;
-
-    transition: 0.3s ease;
-}
-
-
-/* HOVER DOS ÍCONES */
-
-.social-icons a:hover {
-    background-color: var(--rosa);
-    color: var(--fundo);
-
-    transform: translateY(-4px);
-}
-
-
-/* =========================================
-   CHAMADA ANTES DO FOOTER
-========================================= */
-
-.chamada-footer {
-    background-color: var(--roxo);
-
-    padding: 35px 5%;
-
-    text-align: center;
-
-    margin-top: 70px;
-}
-
-
-.chamada-footer p {
-    color: var(--fundo);
-
-    font-size: 17px;
-    line-height: 1.7;
-}
-
-
-.chamada-footer strong {
-    color: var(--amarelo);
-}
-
-
-.chamada-footer .sp {
-    color: var(--rosa);
-}
-
-
-/* =========================================
-   RESPONSIVIDADE - TABLETS
-========================================= */
-
-@media (max-width: 900px) {
-
-    .sobrenos + section {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 25px;
-    }
-
-    .sobrenos {
-        padding: 35px;
-    }
-
-}
-
-
-/* =========================================
-   RESPONSIVIDADE - CELULARES
-========================================= */
-
-@media (max-width: 600px) {
-
-    .sobrenos {
-        width: 92%;
-
-        margin: 35px auto;
-
-        padding: 25px 20px;
-    }
-
-    .sobrenos h1 {
-        font-size: 28px;
-    }
-
-    .sobrenos h2 {
-        font-size: 21px;
-    }
-
-    .sobrenos h3 {
-        font-size: 20px;
-    }
-
-    .sobrenos p {
-        font-size: 15px;
-        text-align: left;
-    }
-
-
-    /* EQUIPE */
-
-    .sobrenos + section {
-        width: 92%;
-
-        grid-template-columns: 1fr;
-
-        gap: 22px;
-
-        margin: 50px auto;
-    }
-
-    .sobrenos + section > h1 {
-        font-size: 28px;
-    }
-
-
-    /* CARDS */
-
-    .dev {
-        padding: 25px 20px;
-    }
-
-
-    /* CHAMADA */
-
-    .chamada-footer {
-        padding: 25px 20px;
-    }
-
-    .chamada-footer p {
-        font-size: 15px;
-    }
-
-}
 .header {
     width: 100%;
     background:var(--azul);
@@ -668,6 +246,1393 @@ span{
     color: var(--texto);
     font-size: 30px;
 }
+
+/*estilo pag sobre*/
+/* Identidade visual */
+:root {
+  --branco: #FCFEFE;
+  --cinza: #7E7E7E;
+  --preto: #151515;
+  --amarelo: #F3BA74;
+  --rosa: #C24F7E;
+  --azul: #2A246F;
+
+  --laranja: var(--amarelo);
+  --escuro: var(--preto);
+
+  /* cores do tema claro */
+  --fundo: whitesmoke;
+  --fundo-header: var(--branco);
+  --fundo-secundario: whitesmoke;
+  --fundo-hover: #f2f2f2;
+  --fundo-card: var(--branco);
+  --texto: var(--preto);
+  --link: var(--azul);
+
+  --gradiente-texto: linear-gradient(90deg, var(--azul), var(--rosa), var(--amarelo));
+}
+
+/* MODO NOTURNO: s+� troca os valores das vari+�veis */
+html.dark {
+  --fundo: var(--preto);
+  --fundo-header: #1f1f1f;
+  --fundo-secundario: #242424;
+  --fundo-hover: #2c2c2c;
+  --fundo-card: #242424;
+  --texto: var(--branco);
+  --link: var(--amarelo);
+
+  --gradiente-texto: linear-gradient(90deg, var(--rosa), var(--amarelo));
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+/* =========================================
+   P+�GINA SOBRE - VIVASP
+   Paleta: branco, roxo, rosa e amarelo
+========================================= */
+
+:root {
+    --rosa: #C24F7E;
+    --roxo: #33317C;
+    --amarelo: #F7CA75;
+    --fundo: #FFFFFF;
+    --roxo-escuro: #17172B;
+    --texto: #333333;
+    --texto-secundario: #666666;
+}
+
+
+/* =========================================
+   SE+�+�O SOBRE O PROJETO
+========================================= */
+
+.sobrenos {
+    background-color: var(--fundo);
+    color: var(--texto);
+
+    max-width: 1100px;
+    width: 90%;
+
+    margin: 60px auto;
+    padding: 50px;
+
+    border-radius: 20px;
+
+    box-shadow: 0 5px 25px rgba(51, 49, 124, 0.08);
+}
+
+
+/* T+�TULO PRINCIPAL */
+
+.sobrenos h1 {
+    color: var(--roxo);
+
+    font-size: 36px;
+    text-align: center;
+
+    margin-bottom: 10px;
+}
+
+
+/* SUBT+�TULO */
+
+.sobrenos h2 {
+    color: var(--rosa);
+
+    font-size: 25px;
+    text-align: center;
+
+    margin-bottom: 30px;
+}
+
+
+/* IMAGEM / LOGO */
+
+.sobrenos img {
+    max-width: 180px;
+    height: auto;
+
+    display: block;
+    margin: 20px auto;
+}
+
+/* Esconde imagem enquanto o src estiver vazio */
+
+.sobrenos img[src=""] {
+    display: none;
+}
+
+
+/* PAR+�GRAFOS */
+
+.sobrenos p {
+    color: var(--texto-secundario);
+
+    font-size: 16px;
+    line-height: 1.8;
+
+    margin-bottom: 20px;
+
+    text-align: justify;
+}
+
+
+/* T+�TULOS: MISS+�O, VIS+�O E PROJETO */
+
+.sobrenos h3 {
+    color: var(--roxo);
+
+    font-size: 22px;
+
+    margin-top: 30px;
+    margin-bottom: 12px;
+
+    padding-left: 12px;
+
+    border-left: 5px solid var(--rosa);
+}
+
+
+/* FRASE FINAL */
+
+.sobrenos strong {
+    color: var(--rosa);
+
+    display: block;
+
+    text-align: center;
+
+    font-size: 19px;
+
+    margin-top: 30px;
+}
+
+
+/* =========================================
+   SE+�+�O CONHE+�A A EQUIPE
+========================================= */
+
+/* Seleciona a section que vem logo ap+�s
+   a se+�+�o .sobrenos */
+
+.sobrenos + section {
+    width: 90%;
+    max-width: 1200px;
+
+    margin: 80px auto;
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 30px;
+}
+
+
+/* T+�TULO DA EQUIPE */
+
+.sobrenos + section > h1 {
+    grid-column: 1 / -1;
+
+    color: var(--roxo);
+
+    font-size: 36px;
+    text-align: center;
+
+    margin-bottom: 20px;
+}
+
+
+/* =========================================
+   CARDS DOS DESENVOLVEDORES
+========================================= */
+
+.dev {
+    background-color: var(--roxo);
+    color: var(--fundo);
+
+    padding: 30px 20px;
+
+    text-align: center;
+
+    border-radius: 18px;
+
+    border-bottom: 5px solid var(--rosa);
+
+    box-shadow: 0 5px 15px rgba(51, 49, 124, 0.12);
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+
+/* EFEITO AO PASSAR O MOUSE */
+
+.dev:hover {
+    transform: translateY(-8px);
+
+    box-shadow: 0 12px 25px rgba(194, 79, 126, 0.22);
+}
+
+
+/* REMOVE O CARD VAZIO QUE EXISTE NO SEU HTML */
+
+.dev:empty {
+    display: none;
+}
+
+
+/* =========================================
+   FOTOS DOS INTEGRANTES
+========================================= */
+
+.dev img {
+    width: 130px;
+    height: 130px;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+
+    border: 4px solid var(--amarelo);
+
+    margin: 0 auto 20px;
+
+    transition: transform 0.3s ease;
+}
+
+
+/* ZOOM LEVE NA FOTO */
+
+.dev:hover img {
+    transform: scale(1.05);
+}
+
+
+/* ESCONDE IMAGENS SEM FOTO */
+
+.dev img[src=""] {
+    display: none;
+}
+
+
+/* =========================================
+   NOME DOS INTEGRANTES
+========================================= */
+
+.dev h3 {
+    color: var(--amarelo);
+
+    font-size: 21px;
+
+    margin-bottom: 12px;
+}
+
+
+/* =========================================
+   CARGOS
+========================================= */
+
+.dev p {
+    color: var(--fundo);
+
+    font-size: 15px;
+    line-height: 1.5;
+
+    margin-bottom: 5px;
+}
+
+
+/* =========================================
+   +�CONES LINKEDIN E GITHUB
+========================================= */
+
+.social-icons {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 15px;
+
+    margin-top: 20px;
+}
+
+
+/* BOT+�ES DOS +�CONES */
+
+.social-icons a {
+    background-color: var(--fundo);
+    color: var(--roxo);
+
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 50%;
+
+    font-size: 20px;
+
+    transition: 0.3s ease;
+}
+
+
+/* HOVER DOS +�CONES */
+
+.social-icons a:hover {
+    background-color: var(--rosa);
+    color: var(--fundo);
+
+    transform: translateY(-4px);
+}
+
+
+/* =========================================
+   CHAMADA ANTES DO FOOTER
+========================================= */
+
+.chamada-footer {
+    background-color: var(--roxo);
+
+    padding: 35px 5%;
+
+    text-align: center;
+
+    margin-top: 70px;
+}
+
+
+.chamada-footer p {
+    color: var(--fundo);
+
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+
+.chamada-footer strong {
+    color: var(--amarelo);
+}
+
+
+.chamada-footer .sp {
+    color: var(--rosa);
+}
+
+
+/* =========================================
+   RESPONSIVIDADE - TABLETS
+========================================= */
+
+@media (max-width: 900px) {
+
+    .sobrenos + section {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+    }
+
+    .sobrenos {
+        padding: 35px;
+    }
+
+}
+
+
+/* =========================================
+   RESPONSIVIDADE - CELULARES
+========================================= */
+
+@media (max-width: 600px) {
+
+    .sobrenos {
+        width: 92%;
+
+        margin: 35px auto;
+
+        padding: 25px 20px;
+    }
+
+    .sobrenos h1 {
+        font-size: 28px;
+    }
+
+    .sobrenos h2 {
+        font-size: 21px;
+    }
+
+    .sobrenos h3 {
+        font-size: 20px;
+    }
+
+    .sobrenos p {
+        font-size: 15px;
+        text-align: left;
+    }
+
+
+    /* EQUIPE */
+
+    .sobrenos + section {
+        width: 92%;
+
+        grid-template-columns: 1fr;
+
+        gap: 22px;
+
+        margin: 50px auto;
+    }
+
+    .sobrenos + section > h1 {
+        font-size: 28px;
+    }
+
+
+    /* CARDS */
+
+    .dev {
+        padding: 25px 20px;
+    }
+
+
+    /* CHAMADA */
+
+    .chamada-footer {
+        padding: 25px 20px;
+    }
+
+    .chamada-footer p {
+        font-size: 15px;
+    }
+
+}
+.header {
+    width: 100%;
+    background:var(--azul);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.header nav ul {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-item a {
+    display: block;
+    color: #fff;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 11px 17px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+/* Efeito ao passar o mouse */
+.nav-item a:hover {
+    background:var(--rosa);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+/* Destaque do login */
+.nav-item:first-child a {
+    background: var(--rosa);
+    border: 1px solid var(--rosa);
+}
+
+.nav-item:first-child a:hover {
+    background:var(--azul);
+    border-color: var(--azul);
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .header nav ul {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .nav-item a {
+        font-size: 13px;
+        padding: 9px 12px;
+    }
+}
+
+/* Avalia+�+�es */
+.avaliacoes {
+    padding: 60px 5%;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+.avaliacoes-topo {
+    max-width: 700px;
+    margin: 0 auto 40px;
+    text-align: center;
+}
+
+.avaliacoes-topo h2 {
+    font-size: 32px;
+    margin: 0 0 12px;
+}
+
+.avaliacoes-topo h2 span {
+    font-size: inherit;
+}
+
+.avaliacoes-topo p {
+    color: var(--cinza);
+    line-height: 1.6;
+    margin: 0;
+}
+
+.avaliacoes-lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.avaliacao {
+    background-color: var(--fundo-card);
+    border-radius: 15px;
+    padding: 24px;
+    border-top: 5px solid var(--rosa);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    transition: transform .3s;
+}
+
+.avaliacao:hover {
+    transform: translateY(-5px);
+}
+
+.avaliacao-autor {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avaliacao-autor strong {
+    display: block;
+}
+
+.avaliacao-autor time {
+    font-size: 13px;
+    color: var(--cinza);
+}
+
+.avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--azul), var(--rosa));
+    color: var(--branco);
+    font-size: 16px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.estrelas {
+    color: var(--amarelo);
+    margin: 16px 0 8px;
+}
+
+.avaliacao h3 {
+    margin: 0 0 8px;
+    font-size: 19px;
+}
+
+.avaliacao p {
+    margin: 0;
+    line-height: 1.6;
+}
+body {
+  margin: 0;
+  background-color: var(--fundo);
+  color: var(--texto);
+  transition: background-color .3s, color .3s;
+}
+
+header a,
+main a {
+  color: var(--link);
+}
+
+/* BOT+�O DO MODO NOTURNO */
+.btn-tema {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1000;
+  width: 50px;
+  height: 50px;
+  border: none;
+  border-radius: 50%;
+  background: var(--escuro);
+  color: var(--laranja);
+  font-size: 22px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: transform .2s;
+}
+
+.btn-tema:hover {
+  transform: scale(1.1);
+}
+
+html.dark .btn-tema {
+  background: var(--laranja);
+  color: var(--escuro);
+}
+
+.logo-viva{
+   font-size: 50px;
+   background: linear-gradient(
+        90deg,
+        var(--azul),
+        var(--rosa),
+        var(--amarelo)
+    );
+}
+
+.logo-sp{
+    font-size: 50px;
+    color: var(--rosa);
+}
+span{
+    color: var(--texto);
+    font-size: 30px;
+}
+
+/*estiliza+�+�o da p+�gina de eventos */
+
+/* CONFIGURA+�+�O GERAL */
+.eventos {
+    padding: 60px 5%;
+    background-color: #f8f7fc;
+    font-family: Arial, sans-serif;
+    color: #333;
+}
+
+/* CABE+�ALHO */
+.eventos-header {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.eventos-header h1 {
+    color: var(--azul);
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.eventos-header h2 {
+    color: var(--rosa);
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.eventos-header p {
+    font-size: 16px;
+    color: #555;
+}
+
+/* CONTAINER DOS CARDS */
+.eventos-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    gap: 30px;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+/* CARDS */
+.evento {
+    background-color: #fff;
+    width: calc(33.333% - 20px);
+    min-width: 280px;
+    max-width: 380px;
+    border-radius: 15px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 12px rgba(51, 49, 124, 0.12);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-bottom: 5px solid var(--amarelo);
+}
+
+/* EFEITO AO PASSAR O MOUSE */
+.evento:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 22px rgba(51, 49, 124, 0.2);
+}
+
+/* IMAGENS */
+.evento img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+/* CONTE+�DO */
+.evento-conteudo {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.evento h3 {
+    color: var(--azul);
+    font-size: 21px;
+    margin-bottom: 18px;
+    line-height: 1.4;
+}
+
+.evento p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 10px;
+    color: #444;
+}
+
+.evento p strong {
+    color: var(--rosa);
+}
+
+/* DESCRI+�+�O */
+.evento .descricao {
+    margin-top: 10px;
+    margin-bottom: 20px;
+    line-height: 1.7;
+    text-align: justify;
+}
+
+/* BOT+�ES */
+.btn-eventos {
+    display: block;
+    margin-top: auto;
+    padding: 12px 18px;
+    background-color: var(--azul);
+    color: #fff;
+    text-align: center;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 8px;
+    transition: 0.3s ease;
+}
+
+.btn-eventos:hover {
+    background-color: var(--rosa);
+    color: #fff;
+}
+
+
+.tabela-horarios {
+    width: 50%;
+    border-collapse: collapse;
+    text-align: center;
+    margin: 20px 0;
+}
+
+.tabela-horarios th {
+    background-color: #222;
+    color: #fff;
+    padding: 12px;
+}
+
+.tabela-horarios td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+}
+
+.tabela-horarios tr:hover {
+    background-color: var(--fundo-hover);
+}
+
+/* form */
+
+form{
+  box-shadow: rgba(0, 0, 0, 0.20);
+  color: var(--texto);
+   font-size: 18px;
+   width: 50%;
+   background-color: var(--fundo-secundario);
+   border-radius: 15px;
+   margin:50px,auto;
+   text-align: center;
+   align-items: center;
+}
+.btn-eventos{
+  padding: 20px;
+  background-color: var(--preto);
+  color: white;
+  border-radius: 10px;
+}
+.footer{
+    padding: 20px;
+    width: 100%;
+    color:white;
+    background-color: #181818;
+    font-size: 20px;
+    font-family: system-ui, -apple-system,
+     BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 
+     'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+/* estiliza+�+�o icon redes sociais div "dev" */
+.social-icons {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.social-icons a {
+    color: #333;
+    font-size: 30px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.social-icons a:hover {
+    color: #0077b5;
+    transform: scale(1.2);
+}
+
+/* Cor espec+�fica do GitHub */
+.social-icons a:last-child:hover {
+    color: #6e5494;
+}
+
+/*estiliza+�+�o redes sociais do footer */
+
+.redes-sociais-footer {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.redes-sociais-footer a {
+    font-size: 30px;
+    color: #333;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.redes-sociais-footer a:hover {
+    transform: scale(1.2);
+}
+
+.redes-sociais-footer a:nth-child(1):hover {
+    color: #E4405F;
+}
+
+.redes-sociais-footer a:nth-child(2):hover {
+    color: #43E660;
+}
+
+.redes-sociais-footer a:nth-child(3):hover {
+    color: #0A66C2;
+}
+
+
+a,ul{
+    text-decoration: none;
+    list-style: none;
+}
+
+nav ul{
+    display: flex;
+    margin: 0;
+    padding: 0;
+    gap: 20px;
+    align-items: center;
+    justify-content: flex-end;
+
+}
+
+/* CONFIGURA+�+�O GERAL DAS SE+�+�ES */
+
+.sobreviva,
+.aventuras,
+.explore {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    padding: 60px 5%;
+}
+
+/* DIV DOS TEXTOS */
+
+.conteudoviva,
+.conteudoaventuras,
+.conteudoexplore {
+    flex: 1;
+}
+
+/* DIV DAS IMAGENS */
+
+.imagemviva,
+.imagemaventuras,
+.imagemexplore {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.imagemviva img,
+.imagemaventuras img {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    object-fit: contain;
+}
+
+.imagemviva img,
+.imagemaventuras img,
+.imagemexplore img {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    object-fit: contain;
+}/* ESPA+�AMENTO DOS TEXTOS */
+
+.conteudoviva h2,
+.conteudoaventuras h2 {
+    margin: 25px 0;
+}
+
+.conteudoaventuras h3 {
+    margin: 25px 0 10px;
+}
+
+.sobreviva p,
+.aventuras p,
+.explore h4 {
+    line-height: 1.7;
+}
+
+
+/* GRADIENTE NOS TEXTOS */
+
+.gradiente {
+    background: var(--gradiente-texto);
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+/* BOT+�O GRADIENTE */
+
+.fundogradiente {
+    background: linear-gradient(
+        90deg,
+        var(--azul),
+        var(--rosa),
+        var(--amarelo)
+    );
+
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+
+
+.chamada-footer {
+    background: var(--preto);
+    color: white;
+    text-align: center;
+    padding: 25px 5%;
+}
+
+.chamada-footer strong {
+    color: var(--rosa);
+}
+
+.footer {
+    background: linear-gradient(
+        90deg,
+        var(--amarelo),
+        var(--rosa),
+        var(--azul)
+    );
+
+    color: white;
+    padding: 45px 5%;
+    margin: 0;
+
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr 1.5fr;
+    gap: 30px;
+    align-items: center;
+}
+
+.footer-logo h2 {
+    font-size: 30px;
+}
+
+.footer-logo p {
+    margin: 10px 0;
+}
+
+.vivaspfooter{
+    padding: 20px;
+    border-radius: 15px;
+    background-color: white;
+    color: black;
+}
+
+.redes-sociais {
+    display: flex;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.redes-sociais img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
+
+.footer a {
+    color: white;
+    text-decoration: none;
+}
+
+.footer-newsletter input {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    margin: 15px 0;
+    box-sizing: border-box;
+}
+
+.footer-newsletter button {
+    background: var(--azul);
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.footer-newsletter button:hover {
+    background: var(--preto);
+}
+
+.footer-newsletter em {
+    display: block;
+    margin-top: 25px;
+    font-size: 13px;
+}
+
+.copyright {
+    font-size: 12px;
+}
+
+.rotas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    padding: 40px 5%;
+}
+
+.cardturismo {
+    width: 100%;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.cardturismo img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+      transition: transform 0.4s ease;
+
+}
+.cardturismo img:hover {
+     transform: translateY(-6px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.20);
+}
+
+
+
+
+@media (max-width: 900px) {
+    .rotas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .rotas {
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-width: 850px) {
+    .footer {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .footer {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .redes-sociais {
+        justify-content: center;
+    }
+}
+
+
+
+.rotas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    padding: 40px 5%;
+}
+
+.barra {
+  display: block;
+  width: 100%;
+  height: 4px;
+  background: var(--laranja);
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.menu-toggle[aria-expanded="true"] .barra:nth-child(1) {
+  transform: translateY(12px) rotate(45deg);
+}
+
+@media (max-width: 900px) {
+    .rotas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .rotas {
+        grid-template-columns: 1fr;
+    }
+}
+/* RESPONSIVIDADE - TABLETS */
+@media (max-width: 900px) {
+    .evento {
+        width: calc(50% - 15px);
+    }
+
+    .eventos-header h1 {
+        font-size: 30px;
+    }
+}
+
+/* RESPONSIVIDADE - CELULARES */
+@media (max-width: 600px) {
+    .eventos {
+        padding: 40px 5%;
+    }
+
+    .eventos-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .evento {
+        width: 100%;
+        max-width: 420px;
+    }
+
+    .eventos-header h1 {
+        font-size: 26px;
+    }
+
+    .eventos-header h2 {
+        font-size: 19px;
+    }
+
+    .evento img {
+        height: 200px;
+    }
+}
+
+/* Banner com busca e filtros */
+#inicio {
+    position: relative;
+    min-height: 560px;
+    display: flex;
+    align-items: center;
+    padding: 80px 5%;
+    color: var(--branco);
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+    background-image: url("../img/masp.jpg");
+    background-size: cover;
+    background-position: center 40%;
+}
+
+#inicio .overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(90deg, rgba(42, 36, 111, 0.92) 0%, rgba(42, 36, 111, 0.75) 45%, rgba(194, 79, 126, 0.45) 100%);
+}
+
+#inicio .container {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+}
+
+#inicio .tag {
+    display: inline-block;
+    font-size: 14px;
+    color: var(--preto);
+    background-color: var(--amarelo);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+#inicio .title {
+    font-size: 44px;
+    line-height: 1.15;
+    margin: 18px 0 14px;
+}
+
+#inicio .description {
+    font-size: 17px;
+    line-height: 1.6;
+    color: rgba(252, 254, 254, 0.85);
+    margin: 0 0 28px;
+}
+
+#inicio .search-box {
+    background: rgba(21, 21, 21, 0.45);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(252, 254, 254, 0.2);
+    border-radius: 16px;
+    padding: 18px;
+}
+
+#inicio .search-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+    background: none;
+    border-radius: 0;
+    font-size: 15px;
+    text-align: left;
+}
+
+#inicio .search-term {
+    flex: 2 1 240px;
+}
+
+#inicio .search-category,
+#inicio .search-price {
+    flex: 1 1 130px;
+}
+
+#inicio .search-form input,
+#inicio .search-form select {
+    width: 100%;
+    padding: 12px 14px;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    background-color: var(--branco);
+    color: var(--preto);
+}
+
+#inicio .search-divider {
+    border: none;
+    border-top: 1px solid rgba(252, 254, 254, 0.2);
+    margin: 16px 0;
+}
+
+#inicio .quick-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+#inicio .quick-filters-label {
+    color: var(--branco);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+#inicio .filter-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#inicio .chip {
+    padding: 8px 16px;
+    border: 1px solid rgba(252, 254, 254, 0.5);
+    border-radius: 20px;
+    background: transparent;
+    color: var(--branco);
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color .2s, color .2s;
+}
+
+#inicio .chip:hover {
+    background-color: var(--amarelo);
+    border-color: var(--amarelo);
+    color: var(--preto);
+}
+
+@media (max-width: 600px) {
+    #inicio .title {
+        font-size: 32px;
+    }
+}
+
+/* Rodap+� no fim da p+�gina do mapa */
+.pagina-mapa {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.pagina-mapa .chamada-footer {
+    margin-top: auto;
+}
+
 
 /*estilização da página de eventos */
 
