@@ -39,7 +39,429 @@ html.dark {
 * {
   box-sizing: border-box;
 }
+/* =========================================
+   PÁGINA SOBRE - VIVASP
+   Paleta: branco, roxo, rosa e amarelo
+========================================= */
 
+:root {
+    --rosa: #C24F7E;
+    --roxo: #33317C;
+    --amarelo: #F7CA75;
+    --fundo: #FFFFFF;
+    --roxo-escuro: #17172B;
+    --texto: #333333;
+    --texto-secundario: #666666;
+}
+
+
+/* =========================================
+   SEÇÃO SOBRE O PROJETO
+========================================= */
+
+.sobrenos {
+    background-color: var(--fundo);
+    color: var(--texto);
+
+    max-width: 1100px;
+    width: 90%;
+
+    margin: 60px auto;
+    padding: 50px;
+
+    border-radius: 20px;
+
+    box-shadow: 0 5px 25px rgba(51, 49, 124, 0.08);
+}
+
+
+/* TÍTULO PRINCIPAL */
+
+.sobrenos h1 {
+    color: var(--roxo);
+
+    font-size: 36px;
+    text-align: center;
+
+    margin-bottom: 10px;
+}
+
+
+/* SUBTÍTULO */
+
+.sobrenos h2 {
+    color: var(--rosa);
+
+    font-size: 25px;
+    text-align: center;
+
+    margin-bottom: 30px;
+}
+
+
+/* IMAGEM / LOGO */
+
+.sobrenos img {
+    max-width: 180px;
+    height: auto;
+
+    display: block;
+    margin: 20px auto;
+}
+
+/* Esconde imagem enquanto o src estiver vazio */
+
+.sobrenos img[src=""] {
+    display: none;
+}
+
+
+/* PARÁGRAFOS */
+
+.sobrenos p {
+    color: var(--texto-secundario);
+
+    font-size: 16px;
+    line-height: 1.8;
+
+    margin-bottom: 20px;
+
+    text-align: justify;
+}
+
+
+/* TÍTULOS: MISSÃO, VISÃO E PROJETO */
+
+.sobrenos h3 {
+    color: var(--roxo);
+
+    font-size: 22px;
+
+    margin-top: 30px;
+    margin-bottom: 12px;
+
+    padding-left: 12px;
+
+    border-left: 5px solid var(--rosa);
+}
+
+
+/* FRASE FINAL */
+
+.sobrenos strong {
+    color: var(--rosa);
+
+    display: block;
+
+    text-align: center;
+
+    font-size: 19px;
+
+    margin-top: 30px;
+}
+
+
+/* =========================================
+   SEÇÃO CONHEÇA A EQUIPE
+========================================= */
+
+/* Seleciona a section que vem logo após
+   a seção .sobrenos */
+
+.sobrenos + section {
+    width: 90%;
+    max-width: 1200px;
+
+    margin: 80px auto;
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 30px;
+}
+
+
+/* TÍTULO DA EQUIPE */
+
+.sobrenos + section > h1 {
+    grid-column: 1 / -1;
+
+    color: var(--roxo);
+
+    font-size: 36px;
+    text-align: center;
+
+    margin-bottom: 20px;
+}
+
+
+/* =========================================
+   CARDS DOS DESENVOLVEDORES
+========================================= */
+
+.dev {
+    background-color: var(--roxo);
+    color: var(--fundo);
+
+    padding: 30px 20px;
+
+    text-align: center;
+
+    border-radius: 18px;
+
+    border-bottom: 5px solid var(--rosa);
+
+    box-shadow: 0 5px 15px rgba(51, 49, 124, 0.12);
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+
+/* EFEITO AO PASSAR O MOUSE */
+
+.dev:hover {
+    transform: translateY(-8px);
+
+    box-shadow: 0 12px 25px rgba(194, 79, 126, 0.22);
+}
+
+
+/* REMOVE O CARD VAZIO QUE EXISTE NO SEU HTML */
+
+.dev:empty {
+    display: none;
+}
+
+
+/* =========================================
+   FOTOS DOS INTEGRANTES
+========================================= */
+
+.dev img {
+    width: 130px;
+    height: 130px;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+
+    border: 4px solid var(--amarelo);
+
+    margin: 0 auto 20px;
+
+    transition: transform 0.3s ease;
+}
+
+
+/* ZOOM LEVE NA FOTO */
+
+.dev:hover img {
+    transform: scale(1.05);
+}
+
+
+/* ESCONDE IMAGENS SEM FOTO */
+
+.dev img[src=""] {
+    display: none;
+}
+
+
+/* =========================================
+   NOME DOS INTEGRANTES
+========================================= */
+
+.dev h3 {
+    color: var(--amarelo);
+
+    font-size: 21px;
+
+    margin-bottom: 12px;
+}
+
+
+/* =========================================
+   CARGOS
+========================================= */
+
+.dev p {
+    color: var(--fundo);
+
+    font-size: 15px;
+    line-height: 1.5;
+
+    margin-bottom: 5px;
+}
+
+
+/* =========================================
+   ÍCONES LINKEDIN E GITHUB
+========================================= */
+
+.social-icons {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 15px;
+
+    margin-top: 20px;
+}
+
+
+/* BOTÕES DOS ÍCONES */
+
+.social-icons a {
+    background-color: var(--fundo);
+    color: var(--roxo);
+
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 50%;
+
+    font-size: 20px;
+
+    transition: 0.3s ease;
+}
+
+
+/* HOVER DOS ÍCONES */
+
+.social-icons a:hover {
+    background-color: var(--rosa);
+    color: var(--fundo);
+
+    transform: translateY(-4px);
+}
+
+
+/* =========================================
+   CHAMADA ANTES DO FOOTER
+========================================= */
+
+.chamada-footer {
+    background-color: var(--roxo);
+
+    padding: 35px 5%;
+
+    text-align: center;
+
+    margin-top: 70px;
+}
+
+
+.chamada-footer p {
+    color: var(--fundo);
+
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+
+.chamada-footer strong {
+    color: var(--amarelo);
+}
+
+
+.chamada-footer .sp {
+    color: var(--rosa);
+}
+
+
+/* =========================================
+   RESPONSIVIDADE - TABLETS
+========================================= */
+
+@media (max-width: 900px) {
+
+    .sobrenos + section {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+    }
+
+    .sobrenos {
+        padding: 35px;
+    }
+
+}
+
+
+/* =========================================
+   RESPONSIVIDADE - CELULARES
+========================================= */
+
+@media (max-width: 600px) {
+
+    .sobrenos {
+        width: 92%;
+
+        margin: 35px auto;
+
+        padding: 25px 20px;
+    }
+
+    .sobrenos h1 {
+        font-size: 28px;
+    }
+
+    .sobrenos h2 {
+        font-size: 21px;
+    }
+
+    .sobrenos h3 {
+        font-size: 20px;
+    }
+
+    .sobrenos p {
+        font-size: 15px;
+        text-align: left;
+    }
+
+
+    /* EQUIPE */
+
+    .sobrenos + section {
+        width: 92%;
+
+        grid-template-columns: 1fr;
+
+        gap: 22px;
+
+        margin: 50px auto;
+    }
+
+    .sobrenos + section > h1 {
+        font-size: 28px;
+    }
+
+
+    /* CARDS */
+
+    .dev {
+        padding: 25px 20px;
+    }
+
+
+    /* CHAMADA */
+
+    .chamada-footer {
+        padding: 25px 20px;
+    }
+
+    .chamada-footer p {
+        font-size: 15px;
+    }
+
+}
 .header {
     width: 100%;
     background:var(--azul);
