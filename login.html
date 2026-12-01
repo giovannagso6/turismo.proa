@@ -1,112 +1,15 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login</title>
-    
+    <title>VivaSP | Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
-
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-        }
-
-        /* Menu */
-        .header {
-            background: #8f2f58;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 12px 20px;
-            position: relative;
-        }
-
-        .logo {
-            color: #fff;
-            font-size: 1.4rem;
-            font-weight: bold;
-            text-decoration: none;
-        }
-
-        .menu-toggle {
-            display: none;
-            background: none;
-            border: none;
-            color: #fff;
-            font-size: 2rem;
-            cursor: pointer;
-        }
-
-        .nav ul {
-            list-style: none;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            gap: 24px;
-        }
-
-        .nav a {
-            color: #fff;
-            text-decoration: none;
-        }
-
-        .nav a:hover {
-            text-decoration: underline;
-        }
-
-        @media (max-width: 768px) {
-            .menu-toggle {
-                display: block;
-            }
-
-            .nav {
-                display: none;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                width: 100%;
-                background: #8f2f58;
-            }
-
-            .nav.aberto {
-                display: block;
-            }
-
-            .nav ul {
-                flex-direction: column;
-                gap: 0;
-            }
-
-            .nav a {
-                display: block;
-                padding: 14px 20px;
-                border-top: 1px solid rgba(255, 255, 255, 0.2);
-            }
-        }
-
-        /* Formulário */
-        form {
-            width: 300px;
-            margin: 100px auto;
-            text-align: center;
-        }
-
-        input {
-            display: block;
-            margin: 10px auto;
-            width: 250px;
-            height: 30px;
-        }
-    </style>
 </head>
-
 <body>
+
+    <!-- Cabeçalho que vocês já têm -->
     <header class="header">
         <a href="index.html" class="logo">VivaSP</a>
 
@@ -126,15 +29,87 @@
         </nav>
     </header>
 
-    <form id="form-login">
-        <h3>Login</h3>
-        <input type="text" placeholder="Login" required id="username">
-        <input type="password" placeholder="Senha" required id="password">
-        <button type="submit">Entrar</button>
-    </form>
+    <!-- Conteúdo dividido igual ao Figma -->
+    <main class="auth-wrapper">
+        <!-- Lado Esquerdo: Foto de SP -->
+        <section class="auth-banner">
+            <div class="auth-banner-overlay"></div>
+        </section>
+
+        <!-- Lado Direito: Logo + Abas + Formulário -->
+        <section class="auth-content">
+            <div class="auth-container">
+                
+                <div class="auth-logo">
+                    <span class="logo-viva">Viva</span><span class="logo-sp">SP</span>
+                </div>
+
+                <!-- Abas -->
+                <div class="auth-tabs">
+                    <button type="button" class="tab-btn active" data-tab="login">Logar</button>
+                    <button type="button" class="tab-btn" data-tab="cadastro">Cadastrar</button>
+                </div>
+
+                <!-- Aba 1: LOGAR -->
+                <form id="form-login" class="auth-form active">
+                    <div class="input-group">
+                        <label for="username">E-mail ou Login</label>
+                        <input type="text" id="username" placeholder="LeroLero@gmail.com" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="password">Senha</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="password" placeholder="***************" required>
+                            <button type="button" class="toggle-eye" aria-label="Mostrar senha">👁</button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Entrar</button>
+                </form>
+
+                <!-- Aba 2: CADASTRAR (Igual ao print do Figma) -->
+                <form id="form-cadastro" class="auth-form">
+                    <div class="input-group">
+                        <label for="cad-nome">Nome Completo</label>
+                        <input type="text" id="cad-nome" placeholder="LeroLero Silva Ferraz" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="cad-email">E-mail</label>
+                        <input type="email" id="cad-email" placeholder="LeroLero@gmail.com" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="cad-nasc">Data de nascimento</label>
+                        <input type="text" id="cad-nasc" placeholder="00/00/0000" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="cad-senha">Senha</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="cad-senha" placeholder="***************" required>
+                            <button type="button" class="toggle-eye" aria-label="Mostrar senha">👁</button>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="cad-confirma">Confirmar Senha</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="cad-confirma" placeholder="***************" required>
+                            <button type="button" class="toggle-eye" aria-label="Mostrar senha">👁</button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Cadastrar</button>
+                </form>
+
+            </div>
+        </section>
+    </main>
 
     <script>
-        // Menu hamburger
+        // Menu hamburger que vocês já têm
         const botao = document.getElementById("menu-toggle");
         const menu = document.getElementById("menu");
 
@@ -143,10 +118,30 @@
             botao.setAttribute("aria-expanded", aberto);
         });
 
-        // Login
+        // Troca entre Logar e Cadastrar
+        const tabs = document.querySelectorAll('.tab-btn');
+        const forms = document.querySelectorAll('.auth-form');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                forms.forEach(f => f.classList.remove('active'));
+                tab.classList.add('active');
+                document.getElementById(`form-${tab.dataset.tab}`).classList.add('active');
+            });
+        });
+
+        // Olhinho para ver/esconder senha
+        document.querySelectorAll('.toggle-eye').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const input = btn.previousElementSibling;
+                input.type = input.type === 'password' ? 'text' : 'password';
+            });
+        });
+
+        // Validação do login que vocês já criaram
         document.getElementById("form-login").addEventListener("submit", (e) => {
             e.preventDefault();
-
             const login = document.getElementById("username").value;
             const senha = document.getElementById("password").value;
 
