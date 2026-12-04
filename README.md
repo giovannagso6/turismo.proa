@@ -11,7 +11,7 @@ README.me
 Instagram:@VivaSP Email : vivasp@org.br  Linktr : GitHub :
 
 # Tech Stack:💻
-CSS3, HTML5, JAVASCRIPT
+CSS3, HTML5, JAVASCRIPT,
 REACT, CANVA,
 FIGMA, GITHUB,TRELLO
 
