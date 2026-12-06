@@ -38,3 +38,22 @@ if (botao && menu) {
     botao.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu");
   });
 }
+
+const btnTopo = document.getElementById("btn-topo");
+
+if (btnTopo) {
+  const comportamentoRolagem = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ? "auto"
+    : "smooth";
+
+  function atualizarBotaoTopo() {
+    btnTopo.classList.toggle("visivel", window.scrollY > 500);
+  }
+
+  window.addEventListener("scroll", atualizarBotaoTopo, { passive: true });
+  atualizarBotaoTopo();
+
+  btnTopo.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: comportamentoRolagem });
+  });
+}

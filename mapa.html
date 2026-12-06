@@ -1,87 +1,135 @@
-<!-- <!DOCTYPE html>-->
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VivaSP | Início</title>
-    
-    <!-- Estilos CSS -->
+    <title>VivaSP | Mapa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/inicio.css">
+    <link rel="stylesheet" href="css/mapa.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-    
-
 </head>
-
-    <!-- mapa -->
-     <div class="mapBox"></div>
-
-    <!-- CABEÇALHO & NAVEGAÇÃO PRINCIPAL -->
-
+<body class="pagina-mapa">
     <header class="header">
-         <button class="menu-toggle" id="menu-toggle"
-            aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
-      ☰
-    </button>
         <div class="header-container">
-            <!-- Logo VivaSP -->
-            <a href="#" class="logo" aria-label="VivaSP Página Inicial">
-                <span class="logo-viva">Viva</span><span class="logo-sp">SP</span>
+            <a href="index.html" class="logo" aria-label="VivaSP - Página inicial">
+                <img src="img/nome.png" alt="">
             </a>
 
-            <!-- Menu de Navegação -->
-            <nav class="nav-menu" aria-label="Navegação principal">
+            <nav class="nav-menu" id="menu" aria-label="Navegação principal">
                 <ul class="nav-list">
-                    <li class="nav-item active">
-                        <span class="nav-dot" aria-hidden="true"></span>
-                         
-                        <li class="nav-item">
-                        <a href="login.html">Login</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a href="index.html">Inicio</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a href="sobre.html">Sobre</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="eventos.html">Eventos</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="rotas.html">Rotas</a>
-                    </li>
-                     <li class="nav-item">
-                        <a href="mapa.html">Mapa</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="contatos.html">Contatos</a>
-                    </li>
-                    
+                    <li class="nav-item"><a href="login.html">Login</a></li>
+                    <li class="nav-item"><a href="index.html">Início</a></li>
+                    <li class="nav-item"><a href="sobre.html">Sobre</a></li>
+                    <li class="nav-item"><a href="eventos.html">Eventos</a></li>
+                    <li class="nav-item"><a href="rotas.html">Rotas</a></li>
+                    <li class="nav-item"><a href="mapa.html" aria-current="page">Mapa</a></li>
+                    <li class="nav-item"><a href="contatos.html">Contatos</a></li>
                 </ul>
             </nav>
+
+            <div class="header-acoes">
+                <button type="button" id="btn-tema" class="btn-tema" aria-label="Ativar modo noturno">
+                    <i class="fa-solid fa-moon" aria-hidden="true"></i>
+                </button>
+                <a class="header-account" href="login.html" aria-label="Acessar ou criar uma conta"
+                   title="Acessar ou criar uma conta">
+                    <i class="fa-solid fa-user" aria-hidden="true"></i>
+                </a>
+                <button type="button" class="menu-toggle" id="menu-toggle"
+                        aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">☰</button>
+            </div>
         </div>
     </header>
 
+    <main class="conteudo-mapa">
+        <section class="mapa-intro">
+            <p class="mapa-etiqueta">EXPLORE SÃO PAULO</p>
+            <h1>Encontre seu próximo destino</h1>
+            <p>Veja onde ficam alguns dos pontos turísticos de São Paulo e escolha por onde começar seu passeio.</p>
+        </section>
 
+        <section class="mapa-area" aria-label="Mapa e pontos turísticos">
+            <div class="mapa-topo">
+                <div>
+                    <h2>Mapa de São Paulo</h2>
+                    <p>Explore a região e encontre os lugares indicados pelo VivaSP.</p>
+                </div>
+                <span class="mapa-selo"><i class="fa-solid fa-location-dot"></i> São Paulo - SP</span>
+            </div>
 
-    <body class="pagina-mapa">
-        
+            <!-- Incorporacao publica do Google Maps, sem necessidade de chave de API. -->
+            <div class="mapa-janela">
+                <iframe
+                    src="https://www.google.com/maps?q=Pontos+tur%C3%ADsticos+em+S%C3%A3o+Paulo,+SP&z=12&output=embed"
+                    width="100%"
+                    height="100%"
+                    style="border: 0;"
+                    allowfullscreen
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    title="Mapa de pontos turísticos de São Paulo">
+                </iframe>
+            </div>
+        </section>
 
+        <section class="lugares-mapa">
+            <div class="lugares-titulo">
+                <div>
+                    <p class="mapa-etiqueta">PONTOS TURÍSTICOS</p>
+                    <h2>Lugares para conhecer</h2>
+                </div>
+                <a href="rotas.html">Ver todas as rotas <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
 
+            <div class="lugares-lista">
+                <article class="lugar-card">
+                    <div class="lugar-icone"><i class="fa-solid fa-tree"></i></div>
+                    <div><h3>Parque Ibirapuera</h3><p>Vila Mariana · Natureza e lazer</p></div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Parque+Ibirapuera+Sao+Paulo" target="_blank" rel="noopener noreferrer" aria-label="Ver Parque Ibirapuera no Google Maps"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </article>
 
+                <article class="lugar-card">
+                    <div class="lugar-icone"><i class="fa-solid fa-landmark"></i></div>
+                    <div><h3>MASP</h3><p>Avenida Paulista · Arte e cultura</p></div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=MASP+Sao+Paulo" target="_blank" rel="noopener noreferrer" aria-label="Ver MASP no Google Maps"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </article>
 
+                <article class="lugar-card">
+                    <div class="lugar-icone"><i class="fa-solid fa-palette"></i></div>
+                    <div><h3>Beco do Batman</h3><p>Vila Madalena · Arte urbana</p></div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Beco+do+Batman+Sao+Paulo" target="_blank" rel="noopener noreferrer" aria-label="Ver Beco do Batman no Google Maps"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </article>
 
+                <article class="lugar-card">
+                    <div class="lugar-icone"><i class="fa-solid fa-basket-shopping"></i></div>
+                    <div><h3>Mercado Municipal</h3><p>Centro · Gastronomia</p></div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Mercado+Municipal+de+Sao+Paulo" target="_blank" rel="noopener noreferrer" aria-label="Ver Mercado Municipal no Google Maps"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </article>
 
+                <article class="lugar-card">
+                    <div class="lugar-icone"><i class="fa-solid fa-church"></i></div>
+                    <div><h3>Catedral da Sé</h3><p>Sé · História e arquitetura</p></div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Catedral+da+Se+Sao+Paulo" target="_blank" rel="noopener noreferrer" aria-label="Ver Catedral da Sé no Google Maps"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </article>
 
+                <article class="lugar-card">
+                    <div class="lugar-icone"><i class="fa-solid fa-leaf"></i></div>
+                    <div><h3>Jardim Botânico</h3><p>Água Funda · Natureza</p></div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Jardim+Botanico+de+Sao+Paulo" target="_blank" rel="noopener noreferrer" aria-label="Ver Jardim Botânico no Google Maps"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </article>
+            </div>
+        </section>
+    </main>
 
-
-
-
-
-
- <div class="chamada-footer">
+<div class="chamada-footer">
     <p>
         Fique por dentro de tudo que ainda está por vir no
         <strong>Viva <em class="sp">SP!</em></strong> ferramentas ainda virão
@@ -94,10 +142,12 @@
     <div class="footer-logo">
 
         <div class="vivaspfooter">
-        <h2>VIVA SP</h2>
+        <a href="index.html" aria-label="Voltar para a página inicial">
+            <img src="img/nome.png" alt="VivaSP - Uma cidade feita para você!">
+        </a>
         <p>Vivendo com a viagem certa</p></div>
 
-       <div class="redes-sociais-footer">
+        <div class="redes-sociais-footer">
 
     <!-- Instagram -->
     <a href="https://www.instagram.com/vivasp.platform/" target="_blank">
@@ -140,7 +190,7 @@
         <h3>Esteja por dentro das <strong>novidades!</strong></h3>
 
         <form>
-            <input type="email" id="email" placeholder="Seu E-mail" required>
+            <input type="email" id="footer-email" aria-label="Seu e-mail" placeholder="Seu E-mail" required>
             <button type="submit">Me inscrever</button>
         </form>
 
@@ -149,11 +199,10 @@
 
 </footer>
 
-        
+    <button type="button" id="btn-topo" class="btn-topo" aria-label="Voltar ao topo">
+        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+    </button>
 
     <script src="js/script.js"></script>
-
-
-
-    </body>
+</body>
 </html>

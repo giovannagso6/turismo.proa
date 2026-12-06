@@ -4,25 +4,14 @@ body:has(.formulario-contato) {
 
     .header-container {
         display: flex;
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
         align-items: center;
         gap: 16px;
         padding: 10px max(5%, calc((100% - 1200px) / 2));
     }
 
     .logo {
-        margin-right: auto;
         line-height: 1.15;
-    }
-
-    .logo-viva,
-    .logo-sp {
-        display: inline-block;
-        font-family: 'Times New Roman', Times, serif;
-    }
-
-    .logo-viva {
-        color: #000000;
     }
 
     .header nav ul {
@@ -39,15 +28,15 @@ body:has(.formulario-contato) {
         width: 44px;
         height: 44px;
         font-size: 18px;
-        color: #ffe865;
+        color: var(--amarelo);
         background: transparent;
-        border: 1px solid rgba(252, 254, 254, 0.5);
+        border: 1px solid rgba(252, 254, 254, 0.35);
         box-shadow: none;
     }
 
     .header .btn-tema:hover {
-        color: #2A246F;
-        background: #d4ae67;
+        color: var(--azul);
+        background: var(--amarelo);
         transform: none;
     }
 
@@ -56,17 +45,14 @@ body:has(.formulario-contato) {
         outline-offset: 3px;
     }
 
-    /* faixa "Fique por dentro" (igual nos dois modos) */
+    /* A chamada usa a tipografia e o fundo compartilhados do rodapé. */
     .chamada-footer p {
-        font-family: 'Montserrat', system-ui, sans-serif;
         color: #FCFEFE;
     }
 }
 
 /* ----- Fontes e títulos ----- */
 main:has(.formulario-contato) {
-    font-family: 'Montserrat', system-ui, sans-serif;
-
     h2 {
         font-family: 'Poppins', system-ui, sans-serif;
         color: #361652;
@@ -288,28 +274,6 @@ main:has(.formulario-contato) {
     color: #C24F7E;
 }
 }
-/* ----- Tablet e celular ----- */
-@media (max-width: 960px) {
-    body:has(.formulario-contato) {
-        .logo {
-            order: 1;
-        }
-
-        .header .btn-tema {
-            order: 2;
-        }
-
-        .header .nav-menu {
-            order: 3;
-            flex-basis: 100%;
-        }
-
-        .header nav ul {
-            justify-content: flex-start;
-        }
-    }
-}
-
 @media (max-width: 768px) {
     .formulario-contato {
         grid-template-columns: 1fr;
@@ -401,8 +365,5 @@ html.dark {
         .canais a:focus-visible {
             border-color: #C24F7E;
         }
-    }
-    .chamada-footer {
-         background: #2A246F;   /* faixa azul */
     }
 }

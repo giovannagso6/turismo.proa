@@ -36,7 +36,7 @@ function mascararTelefone(valor) {
 const formContato = document.getElementById('formulario');
  
 if (formContato) {
-    // Busca dentro do formulário, pois o rodapé tem um id="email"
+    // Busca o campo de e-mail dentro do próprio formulário de contato.
     const campoNome = formContato.querySelector('#nome');
     const campoEmail = formContato.querySelector('#email');
     const campoTelefone = formContato.querySelector('#telefone');

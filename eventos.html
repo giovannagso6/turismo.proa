@@ -1,146 +1,159 @@
-<!-- <!-- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VivaSP | Planos</title>
-    <-- Estilos CSS -->
+    <title>VivaSP | Eventos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="css/style.css">
-     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-   
-
+    <link rel="stylesheet" href="css/eventos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
-
-    <!-- mapa -->
-     <div class="mapBox"></div>
+<body class="pagina-eventos">
 
     <!-- CABEÇALHO & NAVEGAÇÃO PRINCIPAL -->
 
     <header class="header">
-         <button class="menu-toggle" id="menu-toggle"
-            aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
-      ☰
-    </button>
         <div class="header-container">
-            <!-- Logo VivaSP -->
-            <a href="#" class="logo" aria-label="VivaSP Página Inicial">
-                <span class="logo-viva">Viva</span><span class="logo-sp">SP</span>
+            <a href="index.html" class="logo" aria-label="VivaSP Página Inicial">
+                <img src="img/nome.png" alt="">
             </a>
 
-            <!-- Menu de Navegação -->
-            <nav class="nav-menu" aria-label="Navegação principal">
+            <nav class="nav-menu" id="menu" aria-label="Navegação principal">
                 <ul class="nav-list">
-                    <li class="nav-item active">
-                        <span class="nav-dot" aria-hidden="true"></span>
-                        <li class="nav-item">
-                        <a href="login.html">Login</a>
-                    </li>
-                       <li class="nav-item">
-                        <a href="index.html">Inicio</a>
-                    </li>
-
-                <li class="nav-item">
-                 <a href="sobre.html">Sobre</a> </li>
-               
-
-                    <li class="nav-item">
-                    <a href="eventos.html">Eventos</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="rotas.html">Rotas</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a href="mapa.html">Mapa</a>
-                    </li>
-                    <li class="nav-item">
-
-                        <a href="contatos.html">Contatos</a>
-                    </li>
-                   
+                    <li class="nav-item"><a href="login.html">Login</a></li>
+                    <li class="nav-item"><a href="index.html">Início</a></li>
+                    <li class="nav-item"><a href="sobre.html">Sobre</a></li>
+                    <li class="nav-item"><a href="eventos.html" aria-current="page">Eventos</a></li>
+                    <li class="nav-item"><a href="rotas.html">Rotas</a></li>
+                    <li class="nav-item"><a href="mapa.html">Mapa</a></li>
+                    <li class="nav-item"><a href="contatos.html">Contatos</a></li>
                 </ul>
             </nav>
+
+            <div class="header-acoes">
+                <button type="button" id="btn-tema" class="btn-tema" aria-label="Ativar modo noturno">
+                    <i class="fa-solid fa-moon" aria-hidden="true"></i>
+                </button>
+                <a class="header-account" href="login.html" aria-label="Acessar ou criar uma conta"
+                   title="Acessar ou criar uma conta">
+                    <i class="fa-solid fa-user" aria-hidden="true"></i>
+                </a>
+                <button type="button" class="menu-toggle" id="menu-toggle"
+                        aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">☰</button>
+            </div>
         </div>
     </header>
-    <body>
-   <main>
-  <section class="eventos">
+<main class="eventos-main">
+    <section class="eventos" aria-labelledby="eventos-titulo">
+        <header class="eventos-header">
+            <div class="eventos-header-copy">
+                <p class="eventos-eyebrow"><i class="fa-solid fa-sparkles" aria-hidden="true"></i> AGENDA CULTURAL VIVASP</p>
+                <h1 id="eventos-titulo">A cidade não para.<br><span>Viva cada momento.</span></h1>
+                <h2>Encontre seu próximo programa em São Paulo.</h2>
+                <p>Shows, exposições, feiras e passeios para descobrir a cidade de um jeito novo.</p>
+                <a class="eventos-cta" href="#agenda">
+                    Explorar agenda
+                    <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+                </a>
+            </div>
+        </header>
 
-    <header class="eventos-header">
-        <h1>Agenda Cultural: Viva SP</h1>
-        <h2>Em São Paulo tem sempre algo acontecendo!</h2>
-        <p>Descubra experiências, passeios e eventos para aproveitar o melhor da cidade.</p>
-    </header>
+        <div class="eventos-lista-header" id="agenda">
+            <div>
+                <p class="eventos-eyebrow">ESCOLHAS VIVASP</p>
+                <h2>Qual vai ser o seu próximo passeio?</h2>
+                <p>Uma seleção de experiências para aproveitar a cidade.</p>
+            </div>
+            <span class="eventos-total"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> 6 experiências</span>
+        </div>
 
-    <div class="eventos-container">
+        <div class="eventos-container">
 
         <!-- Evento 1 -->
         <article class="evento">
-            <img src="https://images.pexels.com/photos/19500907/pexels-photo-19500907.jpeg"
-                 alt="Decoração iluminada do Natal Iluminado 2026">
+            <div class="evento-imagem">
+                <img src="https://images.pexels.com/photos/19500907/pexels-photo-19500907.jpeg"
+                     alt="Iluminação natalina">
+                <span class="evento-categoria">Natal e tradição</span>
+            </div>
 
             <div class="evento-conteudo">
-                <h3>Natal Iluminado 2026</h3>
+                <h3>Natal na Catedral da Sé</h3>
 
-                <p><strong>Data:</strong> 24/11/2026</p>
-                <p><strong>Horário:</strong> 18h</p>
-                <p><strong>Entrada:</strong> Gratuita</p>
-                <p><strong>Atração:</strong> Concerto da Orquestra Sinfônica Heliópolis.</p>
-                <p><strong>Local:</strong> Praça da Sé – Sé, São Paulo – SP.</p>
+                <div class="evento-detalhes">
+                    <p><strong>Data:</strong> 24 e 25/12/2026.</p>
+                    <p><strong>Horário:</strong> 24/12: 11h15, 12h e meia-noite; 25/12: 9h, 11h e 16h.</p>
+                    <p><strong>Entrada:</strong> A programação das missas não informa cobrança.</p>
+                    <p><strong>Local:</strong> Catedral Metropolitana de São Paulo (Catedral da Sé).</p>
+                    <p><strong>Endereço:</strong> Praça da Sé, s/nº – Centro, São Paulo.</p>
+                </div>
 
                 <p class="descricao">
-                    O Natal Iluminado 2026 traz uma atmosfera mágica e encantadora
-                    para a cidade de São Paulo. Com uma decoração deslumbrante,
-                    o evento oferece uma experiência especial com luzes, música
-                    e atividades para todas as idades. Uma oportunidade perfeita
-                    para celebrar a temporada natalina.
+                    A Catedral da Sé divulga celebrações especiais na véspera
+                    e no dia de Natal. Consulte a programação oficial antes
+                    da visita, pois os horários podem ser atualizados.
                 </p>
 
-                <a href="https://catedraldasesp.com/agendacultural/"
+                <a href="https://catedraldasesp.com/natal/"
                    class="btn-eventos" target="_blank" rel="noopener noreferrer">
-                    Mais eventos na Catedral da Sé
+                    Ver programação de Natal
                 </a>
             </div>
         </article>
 
         <!-- Evento 2 -->
         <article class="evento">
-            <img src="https://images.pexels.com/photos/28452842/pexels-photo-28452842.jpeg"
-                 alt="Imagem ilustrativa de exposição artística">
+            <div class="evento-imagem">
+                <img src="https://images.pexels.com/photos/28452842/pexels-photo-28452842.jpeg"
+                     alt="Imagem ilustrativa de exposição artística">
+                <span class="evento-categoria">Exposição</span>
+            </div>
 
             <div class="evento-conteudo">
                 <h3>Pablo Delano: Museu da Antiga Colônia</h3>
 
-                <p><strong>Período:</strong> 30/10/2026 a 31/01/2027</p>
-                <p><strong>Funcionamento:</strong> Consulte os horários no site do MASP.</p>
+                <div class="evento-detalhes">
+                    <p><strong>Data:</strong> 30/10/2026 a 31/01/2027.</p>
+                    <p><strong>Horário:</strong> Ter 10h–20h; qua, qui, sáb e dom 10h–18h; sex 10h–21h; fecha às segundas.</p>
+                    <p><strong>Entrada:</strong> Inteira R$ 85; meia R$ 42; terça gratuita e sexta a partir das 18h. Reserva obrigatória.</p>
+                    <p><strong>Local:</strong> MASP – Museu de Arte de São Paulo Assis Chateaubriand.</p>
+                    <p><strong>Endereço:</strong> Avenida Paulista, 1578 – Bela Vista, São Paulo.</p>
+                </div>
 
                 <p class="descricao">
                     Exposição artística com fotografias, objetos, jornais e vídeos
                     que exploram a história colonial de Porto Rico.
                 </p>
 
-                <a href="https://masp.org.br/exposicoes"
+                <a href="https://masp.org.br/exposicoes/pablo-delano-museu-da-antiga-colonia"
                    class="btn-eventos" target="_blank" rel="noopener noreferrer">
-                    Mais eventos no MASP
+                    Sobre a exposição no MASP
                 </a>
             </div>
         </article>
 
         <!-- Evento 3 -->
         <article class="evento">
-            <img src="img/mercadãosp.png"
-                 alt="Mercado Municipal Paulistano">
+            <div class="evento-imagem">
+                <img src="img/mercadãosp.png"
+                     alt="Mercado Municipal Paulistano">
+                <span class="evento-categoria">Gastronomia</span>
+            </div>
 
             <div class="evento-conteudo">
                 <h3>Vai de Roteiro: Mercado Municipal Paulistano</h3>
 
-                <p><strong>Data:</strong> Até 31 de dezembro de 2026, conforme disponibilidade de vagas.</p>
-                <p><strong>Horário:</strong> Sessões anunciadas a partir das 10h.</p>
-                <p><strong>Entrada:</strong> Passeio guiado gratuito.</p>
-                <p><strong>Duração:</strong> Consulte a sessão escolhida.</p>
-                <p><strong>Local:</strong> Mercado Municipal de São Paulo (Mercadão).</p>
-                <p><strong>Endereço:</strong> Rua da Cantareira, 306 – Centro Histórico.</p>
+                <div class="evento-detalhes">
+                    <p><strong>Data:</strong> Quintas-feiras até 31/12/2026, sujeito à disponibilidade de vagas.</p>
+                    <p><strong>Horário:</strong> Saídas às 10h e 12h; duração aproximada de 1 hora.</p>
+                    <p><strong>Entrada:</strong> Passeio guiado gratuito; compras e consumo são pagos à parte.</p>
+                    <p><strong>Local:</strong> Portão 1 do Mercado Municipal Paulistano.</p>
+                    <p><strong>Endereço:</strong> Avenida Mercúrio, 541 – Centro, São Paulo.</p>
+                </div>
 
                 <p class="descricao">
                     Passeio turístico guiado que apresenta a história do Mercadão,
@@ -148,25 +161,31 @@
                     especiarias e gastronomia paulistana.
                 </p>
 
-                <a href="https://linktr.ee/mercadaospoficial"
+                <a href="https://www.sympla.com.br/evento/vai-de-roteiro-mercado-municipal-2026/3265627"
                    class="btn-eventos" target="_blank" rel="noopener noreferrer">
-                    Mais eventos no Mercado Municipal
+                    Consultar vagas e sessões
                 </a>
             </div>
         </article>
 
         <!-- Evento 4 -->
         <article class="evento">
-            <img src="img/natal ibira.jpeg"
-                 alt="Decoração de Natal no Parque Ibirapuera">
+            <div class="evento-imagem">
+                <img src="img/natal ibira.jpeg"
+                     alt="Decoração de Natal no Parque Ibirapuera">
+                <span class="evento-categoria">Natal</span>
+            </div>
 
             <div class="evento-conteudo">
                 <h3>Natal do Ibira 2026</h3>
 
-                <p><strong>Data:</strong> 05/12/2026 a 03/01/2027.</p>
-                <p><strong>Local:</strong> Parque Ibirapuera – Vila Mariana.</p>
-                <p><strong>Horário:</strong> Horários dos espetáculos ainda não divulgados.</p>
-                <p><strong>Entrada:</strong> Gratuita.</p>
+                <div class="evento-detalhes">
+                    <p><strong>Data:</strong> 05/12/2026 a 03/01/2027.</p>
+                    <p><strong>Horário:</strong> Inauguração em 05/12 a partir das 19h; show de águas às 19h30, 20h30 e 21h30.</p>
+                    <p><strong>Entrada:</strong> Valor não informado pela fonte consultada; confirme antes da visita.</p>
+                    <p><strong>Local:</strong> Parque Ibirapuera – árvore e lago.</p>
+                    <p><strong>Endereço:</strong> Avenida Pedro Álvares Cabral, s/nº – Vila Mariana, São Paulo.</p>
+                </div>
 
                 <p class="descricao">
                     Atração com árvore de Natal de mais de 50 metros,
@@ -175,69 +194,79 @@
                     em um dos parques mais conhecidos de São Paulo.
                 </p>
 
-                <a href="https://www.parquedoibirapuera.org/"
+                <a href="https://www.parquedoibirapuera.org/arvore-de-natal-do-ibirapuera-sera-inaugurada-em-5-de-dezembro/"
                    class="btn-eventos" target="_blank" rel="noopener noreferrer">
-                    Mais eventos no Parque Ibirapuera
+                    Ver programação da árvore
                 </a>
             </div>
         </article>
 
         <!-- Evento 5 -->
         <article class="evento">
-            <img src="img/jardimbotanicoverde.jpg"
-                 alt="Paisagem do Jardim Botânico de São Paulo">
+            <div class="evento-imagem">
+                <img src="img/jardimbotanicoverde.jpg"
+                     alt="Paisagem do Jardim Botânico de São Paulo">
+                <span class="evento-categoria">Natureza</span>
+            </div>
 
             <div class="evento-conteudo">
-                <h3>Vai de Roteiro: Jardim Botânico</h3>
+                <h3>Visita ao Jardim Botânico de São Paulo</h3>
 
-                <p><strong>Data:</strong> 28/11/2026.</p>
-                <p><strong>Horário:</strong> 10h.</p>
-                <p><strong>Entrada:</strong> Passeio guiado gratuito. A entrada no Jardim Botânico é paga, com desconto de 50% para participantes.</p>
+                <div class="evento-detalhes">
+                    <p><strong>Data:</strong> Visitação diária; consulte o site em feriados.</p>
+                    <p><strong>Horário:</strong> Todos os dias, das 9h às 17h; acesso até 16h.</p>
+                    <p><strong>Entrada:</strong> Inteira R$ 39,90; meia-entrada R$ 19,90.</p>
+                    <p><strong>Local:</strong> Jardim Botânico de São Paulo.</p>
+                    <p><strong>Endereço:</strong> Avenida Miguel Estefno, 3031 – Água Funda, São Paulo.</p>
+                </div>
 
                 <p class="descricao">
-                    Caminhada guiada pelas trilhas, lagos, estufas e jardins
-                    do Jardim Botânico, proporcionando contato com a natureza
-                    e conhecimento sobre a biodiversidade.
+                    Explore jardins, estufas e áreas de Mata Atlântica em um
+                    passeio ao ar livre. Confira as regras de visitação e
+                    compre o ingresso no site oficial.
                 </p>
 
-                <a href="https://www.parquedoibirapuera.org/"
+                <a href="https://www.jardimbotanico.com.br/ingressos/"
                    class="btn-eventos" target="_blank" rel="noopener noreferrer">
-                    Mais eventos no Jardim Botânico
+                    Ingressos e informações oficiais
                 </a>
             </div>
         </article>
 
         <!-- Evento 6 -->
         <article class="evento">
-            <img src="img/muralbecodobatman.webp"
-                 alt="Mural artístico no Beco do Batman">
+            <div class="evento-imagem">
+                <img src="img/muralbecodobatman.webp"
+                     alt="Mural artístico no Beco do Batman">
+                <span class="evento-categoria">Arte e feira</span>
+            </div>
 
             <div class="evento-conteudo">
-                <h3>Feira do Beco – Um encontro de arte e criatividade</h3>
+                <h3>Galeria a Céu Aberto no Beco do Batman</h3>
 
-                <p><strong>Data:</strong> Todos os sábados e domingos.</p>
-                <p><strong>Horário:</strong> 10h às 19h.</p>
-                <p><strong>Entrada:</strong> Gratuita.</p>
-                <p><strong>Local:</strong> Rua Medeiros de Albuquerque – Vila Madalena, São Paulo – SP.</p>
+                <div class="evento-detalhes">
+                    <p><strong>Data:</strong> 06 a 19/12/2026, conforme datas cadastradas para o evento.</p>
+                    <p><strong>Horário:</strong> A partir das 8h; confirme o horário da sessão escolhida.</p>
+                    <p><strong>Entrada:</strong> Gratuita, conforme anúncio do evento.</p>
+                    <p><strong>Local:</strong> Beco do Batman, Jardim das Bandeiras.</p>
+                    <p><strong>Endereço:</strong> Rua Medeiros de Albuquerque, 82–154 – São Paulo.</p>
+                </div>
 
                 <p class="descricao">
-                    A Feira do Beco reúne pequenos empreendedores e artistas
-                    no coração da Vila Madalena. Os visitantes encontram
-                    produtos artesanais, roupas, acessórios e objetos criativos,
-                    além de conhecer o trabalho de produtores independentes.
-                    Uma ótima oportunidade para aproveitar a cultura e a
-                    criatividade paulistana em um ambiente descontraído.
+                    Uma galeria de arte urbana a céu aberto, com murais e
+                    intervenções que transformam as ruas do Beco em um passeio
+                    cultural. Consulte as datas disponíveis antes de ir.
                 </p>
 
-                <a href="https://rolezero.com.br/sao-paulo/lugar/becodobatman.oficial"
+                <a href="https://rolezero.com.br/event/122467-galeria-a-ceu-aberto-no-beco-do-batman-beco-do-batman"
                    class="btn-eventos" target="_blank" rel="noopener noreferrer">
-                    Mais eventos no Beco do Batman
+                    Ver datas do evento
                 </a>
             </div>
         </article>
 
-    </div>
-</section>  </section>
+        </div>
+    </section>
 </main>
 
 <div class="chamada-footer">
@@ -253,7 +282,9 @@
     <div class="footer-logo">
 
         <div class="vivaspfooter">
-        <h2>VIVA SP</h2>
+        <a href="index.html" aria-label="Voltar para a página inicial">
+            <img src="img/nome.png" alt="VivaSP - Uma cidade feita para você!">
+        </a>
         <p>Vivendo com a viagem certa</p></div>
 
         <div class="redes-sociais-footer">
@@ -299,7 +330,7 @@
         <h3>Esteja por dentro das <strong>novidades!</strong></h3>
 
         <form>
-            <input type="email" id="email" placeholder="Seu E-mail" required>
+            <input type="email" id="footer-email" aria-label="Seu e-mail" placeholder="Seu E-mail" required>
             <button type="submit">Me inscrever</button>
         </form>
 
@@ -308,9 +339,8 @@
 
 </footer>
 
-    <!-- Botão do modo noturno -->
-    <button type="button" id="btn-tema" class="btn-tema" aria-label="Ativar modo noturno">
-        <i class="fa-solid fa-moon"></i>
+    <button type="button" id="btn-topo" class="btn-topo" aria-label="Voltar ao topo">
+        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
     </button>
 
     <script src="js/script.js"></script>

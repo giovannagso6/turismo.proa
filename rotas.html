@@ -1,287 +1,260 @@
-<!-- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Descubra roteiros por São Paulo e encontre natureza, cultura, arte e gastronomia pelo caminho.">
     <title>VivaSP | Rotas</title>
-
-    <-- Estilos CSS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/rotas.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-
 </head>
+<body class="pagina-rotas">
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="logo" aria-label="VivaSP Página Inicial">
+                <img src="img/nome.png" alt="">
+            </a>
+            <nav class="nav-menu" id="menu" aria-label="Navegação principal">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="login.html">Login</a></li>
+                    <li class="nav-item"><a href="index.html">Início</a></li>
+                    <li class="nav-item"><a href="sobre.html">Sobre</a></li>
+                    <li class="nav-item"><a href="eventos.html">Eventos</a></li>
+                    <li class="nav-item"><a href="rotas.html" aria-current="page">Rotas</a></li>
+                    <li class="nav-item"><a href="mapa.html">Mapa</a></li>
+                    <li class="nav-item"><a href="contatos.html">Contatos</a></li>
+                </ul>
+            </nav>
+            <div class="header-acoes">
+                <button type="button" id="btn-tema" class="btn-tema" aria-label="Ativar modo noturno">
+                    <i class="fa-solid fa-moon" aria-hidden="true"></i>
+                </button>
+                <a class="header-account" href="login.html" aria-label="Acessar ou criar uma conta"
+                   title="Acessar ou criar uma conta">
+                    <i class="fa-solid fa-user" aria-hidden="true"></i>
+                </a>
+                <button type="button" class="menu-toggle" id="menu-toggle"
+                        aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">☰</button>
+            </div>
+        </div>
+    </header>
 
-<!-- mapa -->
-<div class="mapBox"></div>
+    <main class="rotas-main">
+        <section class="rotas-hero" aria-labelledby="rotas-titulo">
+            <div class="rotas-hero-copy">
+                <p class="rotas-eyebrow"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> SEU GUIA DE SÃO PAULO</p>
+                <h1 id="rotas-titulo">A cidade é sua. <span>Vá descobrir.</span></h1>
+                <p class="rotas-hero-description">
+                    Da pausa entre as árvores ao próximo endereço cheio de história:
+                    escolha um caminho e viva São Paulo do seu jeito.
+                </p>
+                <a class="rotas-hero-link" href="#roteiros">
+                    Encontrar meu próximo passeio
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+                <p class="rotas-hero-note">
+                    <i class="fa-solid fa-compass" aria-hidden="true"></i>
+                    <span><strong>6 lugares</strong> para começar sua próxima história</span>
+                </p>
+            </div>
 
-<!-- CABEÇALHO & NAVEGAÇÃO PRINCIPAL -->
+            <div class="rotas-destaque">
+                <img src="img/Ibirapuera%20jpg.jpg" alt="Lago e áreas verdes do Parque Ibirapuera" fetchpriority="high">
+                <span class="rotas-destaque-overlay"></span>
+                <span class="rotas-destaque-copy">
+                    <span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Vila Mariana</span>
+                    <strong>Parque Ibirapuera</strong>
+                    <span>Um respiro verde no meio da cidade</span>
+                </span>
+            </div>
+        </section>
 
-<header class="header">
-     <button class="menu-toggle" id="menu-toggle"
-            aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
-      ☰
-    </button>
-    <div class="header-container">
-        <!-- Logo VivaSP -->
-        <a href="#" class="logo" aria-label="VivaSP Página Inicial">
-            <span class="logo-viva">Viva</span><span class="logo-sp">SP</span>
-        </a>
+        <section class="rotas-explorar" id="roteiros" aria-labelledby="roteiros-titulo">
+            <div class="rotas-section-heading">
+                <p class="rotas-eyebrow">CURADORIA VIVASP</p>
+                <h2 id="roteiros-titulo">Qual é a sua vibe hoje?</h2>
+                <p>Reunimos lugares para um passeio tranquilo, um mergulho cultural ou uma boa descoberta pela cidade.</p>
+            </div>
 
-        <!-- Menu de Navegação -->
-        <nav class="nav-menu" aria-label="Navegação principal">
-            <ul class="nav-list">
-                <li class="nav-item active">
-                    <span class="nav-dot" aria-hidden="true"></span>
-                    
-                    
-                        <li class="nav-item">
-                        <a href="login.html">Login</a>
-                    </li>
-                    
-                    <li class="nav-item">
-                        <a href="index.html">Inicio</a>
-                    </li>
+            <div class="rotas-toolbar">
+                <div class="rotas-filtros" role="group" aria-label="Filtrar roteiros por categoria">
+                    <button type="button" class="rota-filtro ativo" data-rota-filtro="todos" aria-pressed="true">Todos</button>
+                    <button type="button" class="rota-filtro" data-rota-filtro="natureza" aria-pressed="false">Natureza</button>
+                    <button type="button" class="rota-filtro" data-rota-filtro="cultura" aria-pressed="false">Cultura</button>
+                    <button type="button" class="rota-filtro" data-rota-filtro="arte" aria-pressed="false">Arte urbana</button>
+                    <button type="button" class="rota-filtro" data-rota-filtro="gastronomia" aria-pressed="false">Gastronomia</button>
+                    <button type="button" class="rota-filtro" data-rota-filtro="historia" aria-pressed="false">História</button>
+                </div>
+                <p class="rotas-contagem" id="rotas-contagem" aria-live="polite">6 roteiros para explorar</p>
+            </div>
 
+            <div class="rotas-grid">
+                <article class="rota-card" id="rota-ibirapuera" data-categoria="natureza">
+                    <div class="rota-card-imagem">
+                        <img src="img/Ibirapuera%20jpg.jpg" alt="Lago cercado por áreas verdes no Parque Ibirapuera" loading="lazy" decoding="async">
+                        <span class="rota-card-tag">Natureza</span>
+                    </div>
+                    <div class="rota-card-conteudo">
+                        <p class="rota-card-local"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Vila Mariana</p>
+                        <h3>Parque Ibirapuera</h3>
+                        <p class="rota-card-descricao">Um dos parques mais queridos da cidade, com lagos, ciclovias, áreas verdes e espaços culturais.</p>
+                        <p class="rota-card-endereco"><i class="fa-solid fa-map-pin" aria-hidden="true"></i><span>Avenida Pedro Álvares Cabral, s/n</span></p>
+                        <a class="rota-card-link" href="https://www.google.com/maps/search/?api=1&amp;query=Parque+Ibirapuera,+Sao+Paulo" target="_blank" rel="noopener noreferrer">
+                            Como chegar <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </article>
 
-                <li class="nav-item">
-                        <a href="sobre.html">Sobre</a>
-                    </li>
-                
-                    <li class="nav-item">
-                    <a href="eventos.html">Eventos</a>
-                </li>
-                <li class="nav-item">
-                    <a href="rotas.html">Rotas</a>
-                </li>
+                <article class="rota-card" data-categoria="cultura">
+                    <div class="rota-card-imagem">
+                        <img src="img/masp.jpg" alt="Edifício do Museu de Arte de São Paulo na Avenida Paulista" loading="lazy" decoding="async">
+                        <span class="rota-card-tag">Cultura</span>
+                    </div>
+                    <div class="rota-card-conteudo">
+                        <p class="rota-card-local"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Bela Vista</p>
+                        <h3>MASP</h3>
+                        <p class="rota-card-descricao">Arquitetura marcante e um acervo que reúne obras importantes do Brasil e do mundo.</p>
+                        <p class="rota-card-endereco"><i class="fa-solid fa-map-pin" aria-hidden="true"></i><span>Avenida Paulista, 1578</span></p>
+                        <a class="rota-card-link" href="https://www.google.com/maps/search/?api=1&amp;query=MASP,+Avenida+Paulista,+Sao+Paulo" target="_blank" rel="noopener noreferrer">
+                            Como chegar <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </article>
 
-                <li class="nav-item">
-                        <a href="mapa.html">Mapa</a>
-                    </li>
-                
-                    <li class="nav-item">
-                    <a href="contatos.html">Contatos</a>
-                </li>
-                
+                <article class="rota-card" data-categoria="arte">
+                    <div class="rota-card-imagem">
+                        <img src="img/beco%20do%20batman.jpg" alt="Grafites coloridos no Beco do Batman" loading="lazy" decoding="async">
+                        <span class="rota-card-tag">Arte urbana</span>
+                    </div>
+                    <div class="rota-card-conteudo">
+                        <p class="rota-card-local"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Vila Madalena</p>
+                        <h3>Beco do Batman</h3>
+                        <p class="rota-card-descricao">Uma galeria a céu aberto, com murais coloridos que mudam a cada nova visita.</p>
+                        <p class="rota-card-endereco"><i class="fa-solid fa-map-pin" aria-hidden="true"></i><span>Rua Medeiros de Albuquerque, 82–154</span></p>
+                        <a class="rota-card-link" href="https://www.google.com/maps/search/?api=1&amp;query=Beco+do+Batman,+Sao+Paulo" target="_blank" rel="noopener noreferrer">
+                            Como chegar <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="rota-card" data-categoria="gastronomia">
+                    <div class="rota-card-imagem">
+                        <img src="img/mercado%20jpg.jpg" alt="Fachada do Mercado Municipal de São Paulo" loading="lazy" decoding="async">
+                        <span class="rota-card-tag">Gastronomia</span>
+                    </div>
+                    <div class="rota-card-conteudo">
+                        <p class="rota-card-local"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Centro</p>
+                        <h3>Mercado Municipal</h3>
+                        <p class="rota-card-descricao">Frutas, temperos, queijos e sabores tradicionais em um dos endereços mais conhecidos da cidade.</p>
+                        <p class="rota-card-endereco"><i class="fa-solid fa-map-pin" aria-hidden="true"></i><span>Rua da Cantareira, 306</span></p>
+                        <a class="rota-card-link" href="https://www.google.com/maps/search/?api=1&amp;query=Mercado+Municipal+de+Sao+Paulo" target="_blank" rel="noopener noreferrer">
+                            Como chegar <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="rota-card" data-categoria="historia">
+                    <div class="rota-card-imagem">
+                        <img src="img/Catedral%20da%20s%C3%A9%20jpg.jpg" alt="Fachada da Catedral da Sé no centro de São Paulo" loading="lazy" decoding="async">
+                        <span class="rota-card-tag">História</span>
+                    </div>
+                    <div class="rota-card-conteudo">
+                        <p class="rota-card-local"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Sé</p>
+                        <h3>Catedral da Sé</h3>
+                        <p class="rota-card-descricao">Um marco do centro histórico, conhecido pela arquitetura neogótica e seus vitrais.</p>
+                        <p class="rota-card-endereco"><i class="fa-solid fa-map-pin" aria-hidden="true"></i><span>Praça da Sé, s/n</span></p>
+                        <a class="rota-card-link" href="https://www.google.com/maps/search/?api=1&amp;query=Catedral+da+Se,+Sao+Paulo" target="_blank" rel="noopener noreferrer">
+                            Como chegar <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="rota-card" data-categoria="natureza">
+                    <div class="rota-card-imagem">
+                        <img src="img/Jardimbotanico%20-%20Entrada.jpg" alt="Entrada do Jardim Botânico de São Paulo" loading="lazy" decoding="async">
+                        <span class="rota-card-tag">Natureza</span>
+                    </div>
+                    <div class="rota-card-conteudo">
+                        <p class="rota-card-local"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Água Funda</p>
+                        <h3>Jardim Botânico</h3>
+                        <p class="rota-card-descricao">Jardins, lagos e trilhas para desacelerar e apreciar a biodiversidade paulistana.</p>
+                        <p class="rota-card-endereco"><i class="fa-solid fa-map-pin" aria-hidden="true"></i><span>Avenida Miguel Estefno, 3031</span></p>
+                        <a class="rota-card-link" href="https://www.google.com/maps/search/?api=1&amp;query=Jardim+Botanico+de+Sao+Paulo" target="_blank" rel="noopener noreferrer">
+                            Como chegar <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <div class="chamada-footer">
+        <p>
+            Fique por dentro de tudo que ainda está por vir no
+            <strong>Viva <em class="sp">SP!</em></strong> ferramentas ainda virão
+            para sua praticidade e segurança!
+        </p>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-logo">
+            <div class="vivaspfooter">
+                <a href="index.html" aria-label="Voltar para a página inicial">
+                    <img src="img/nome.png" alt="VivaSP - Uma cidade feita para você!">
+                </a>
+                <p>Vivendo com a viagem certa</p>
+            </div>
+            <div class="redes-sociais-footer">
+                <a href="https://www.instagram.com/vivasp.platform/" target="_blank" rel="noopener noreferrer" aria-label="Instagram VivaSP">
+                    <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                </a>
+                <a href="https://linktr.ee/vivasp.platform" target="_blank" rel="noopener noreferrer" aria-label="Linktree VivaSP">
+                    <i class="fa-solid fa-link" aria-hidden="true"></i>
+                </a>
+                <a href="https://github.com/giovannagso6/turismo.proa" target="_blank" rel="noopener noreferrer" aria-label="GitHub do VivaSP">
+                    <i class="fa-brands fa-github" aria-hidden="true"></i>
+                </a>
+            </div>
+            <p class="copyright">Copyright © 2026 VivaSP</p>
+        </div>
+
+        <div class="footer-links">
+            <h3>Empresa</h3>
+            <ul>
+                <li><a href="sobre.html">Sobre</a></li>
+                <li><a href="#">Termos de uso</a></li>
+                <li><a href="#">Responsáveis técnicos</a></li>
             </ul>
-        </nav>
-    </div>
-</header>
-
-<body>
-
-    <main>
-    <h1>Viva SP: rotas e localizações</h1>
-    <h2>Descubra lugares incríveis e encontre o caminho para chegar até eles.</h2>
-
-    <section class="rotas">
-
-        <div class="cardturismo">
-            <img src="/img/Ibirapuera jpg.jpg" alt="Parque Ibirapuera">
-
-            <h3>Parque Ibirapuera</h3>
-            <p>Um dos parques mais famosos de São Paulo, perfeito para quem busca contato com a natureza,
-                lazer e tranquilidade.
-                Possui lagos, áreas verdes, ciclovias e espaços culturais.</p>
-
-            <p><strong> Endereço:Avenida Pedro Álvares Cabral, s/n – Vila Mariana, São Paulo – SP</strong></p>
-
-
-            <a href="https://www.google.com/maps/place/Parque+Ibirapuera/@-23.5874162,-
-                                46.6602086,17z/data=!4m6!3m5!1s0x94ce59f1069d11d1:0xcb936109af9ce541!8m2!3d-23.5859595
-                                !4d-46.6584346!16zL20vMDk3X3E2?entry=ttu&g_ep=EgoyMDI2MTExNS4wIKXMDSoASAFQAw%3D%3D"
-                target="_blank" rel="noopener noreferrer">Ver no Google Maps</a>
-
         </div>
 
-
-
-
-        <div class="cardturismo">
-            <img src="/img/masp.jpg" alt="masp">
-
-            <h3>MASP – Museu de Arte de São Paulo</h3>
-
-            <p>Um dos principais museus do Brasil, conhecido por sua arquitetura moderna
-                e por abrigar importantes
-                obras de arte nacionais e internacionais.</p>
-
-            <p><strong> Endereço: Avenida Paulista, 1578 – Bela Vista, São Paulo – SP</strong></p>
-
-
-            <a href="https://www.google.com/maps/place/Museu+de+Arte+de+S%C3%A3o+Paulo
-                                +Assis+Chateaubriand/@-23.5614091,-46.6584568,17z/data=!3m1!4b1!4m6!3m5!1s0x94ce59ceb1eb7
-                                71f:0xe904f6a669744da1!8m2!3d
-                                -23.561414!4d-46.6558819!16zL
-                                20vMDJfazR2?entry=ttu&g_ep=EgoyMDI2MTExNS4wIKXMDSoASAFQAw%3D%3D" target="_blank"
-                rel="noopener noreferrer">Ver no Google Maps</a>
+        <div class="footer-links">
+            <h3>Fale conosco</h3>
+            <ul>
+                <li><a href="contatos.html">Contato</a></li>
+                <li><a href="contatos.html">Dúvidas</a></li>
+                <li><a href="#">Parceiros e contribuidores</a></li>
+            </ul>
         </div>
 
-        <div class="cardturismo">
-            <img src="/img/beco do batman.jpg" alt="becodobatman">
-
-            <h3>Beco do Batman</h3>
-
-            <p>Uma galeria de arte a céu aberto, famosa por seus grafites coloridos e murais criativos.
-                É um lugar ideal para apreciar a arte urbana e tirar fotografias.</p>
-
-            <p><strong> Endereço:Rua Medeiros de Albuquerque, 82–154 – Vila Madalena, São Paulo – SP</strong></p>
-
-
-            <a href="https://www.google.com/maps/place/Beco+do+Batman/@-23.556596,-46.6891539,
-                                17z/data=!3m1!4b1!4m6!3m5!1s0x94ce575858b6a5b9:0xc5b1a9636043ff22!8m2!3d-23.5566009!4d-46.68657
-                                9!16s%2Fg%2F11b6pwftrw?entry=ttu&g_ep=EgoyMDI2MTExNS4wIKXMDSoASAFQAw%3D%3D"
-                target="_blank" rel="noopener noreferrer">Ver no Google Maps</a>
-
+        <div class="footer-newsletter">
+            <h3>Esteja por dentro das <strong>novidades!</strong></h3>
+            <form>
+                <input type="email" id="footer-email" aria-label="Seu e-mail" placeholder="Seu E-mail" required>
+                <button type="submit">Me inscrever</button>
+            </form>
+            <em>Políticas e termos de uso</em>
         </div>
+    </footer>
 
-
-
-        <div class="cardturismo">
-            <img src="/img/mercado jpg.jpg" alt="mercado Municipal">
-
-            <h3>Mercado Municipal de São Paulo</h3>
-
-            <p>Conhecido como Mercadão, é um ponto tradicional da cidade, famoso pela variedade de frutas,
-                temperos, queijos e comidas típicas.
-                Uma ótima opção para conhecer a gastronomia paulistana.</p>
-
-            <p><strong> Endereço:Rua da Cantareira, 306 – Centro Histórico, São Paulo – SP</strong></p>
-
-
-            <a href="https://www.google.com/maps/place/Mercado+Municipal+de+S%C3%A3o+Paulo/@-23.5420217,-46
-                                .6294111,17z/data=!3m2!4b1!5s0x94ce58fbd73195bb:0x74ac9c3269cdd18e!4m6!3m5!1s0x94ce5f8c61020205:0x9ae474c606fef4
-                                !8m2!3d-23.5420217!4d-46.6294111!16s%2Fg%2F120w
-                                l2dk?entry=ttu&g_ep=EgoyMDI2MTExNS4wIKXMDSoASAFQAw%3D%3D" target="_blank"
-                rel="noopener noreferrer">Ver no Google Maps</a>
-
-        </div>
-
-
-
-
-        <div class="cardturismo">
-            <img src="/img/Catedral da sé jpg.jpg" alt="Catedral da Sé">
-
-            <h3>Catedral da Sé</h3>
-
-            <p>Um dos cartões-postais históricos de São Paulo,
-                reconhecido por sua arquitetura neogótica,
-                vitrais e imponência.
-                Está localizada no coração do centro histórico da cidade.</p>
-
-            <p><strong> Endereço:Praça da Sé – Sé, São Paulo – SP</strong></p>
-
-
-            <a href="https://www.google.com/maps/place/Catedral+Metro
-                                politana+Nossa+Senhora+da+Assun%C3%A7%C3%A3o/@-23.5512802,-
-                                46.6369176,17z/data=!4m6!3m
-                                5!1s0x94ce59abb2b2eef1:0xfdb32e67a44103f5!8m2!3d-23.5512802!4d-46.6343427!16zL
-                                20vMDl6NGtr?entry=
-                                ttu&g_ep=EgoyMDI2MTExNS4wIKXMDSoASAFQAw%3D%3D" target="_blank"
-                rel="noopener noreferrer">Ver no Google Maps</a>
-
-        </div>
-
-        <div class="cardturismo">
-            <img src="/img/Jardimbotanico - Entrada.jpg" alt="Jardim Botânico">
-
-            <h3>Jardim botânico de SP</h3>
-
-            <p>O Jardim Botânico de São Paulo é um espaço de beleza natural e tranquilidade.
-                Possui jardins encantadores, lagos, trilhas e diversas espécies de plantas.
-                É ideal para caminhadas, passeios e momentos de contato com a natureza.
-                Um destino perfeito para relaxar e apreciar as paisagens verdes da cidade.</p>
-            <p><strong> Endereço:Avenida Miguel Estefno, 3031 – Água Funda, São Paulo – SP</strong></p>
-
-
-            <a href="https://www.google.com/maps/place/Jardim+Bot
-             %C3%A2nico+de+S%C3%A3o+Paulo/@-23.6393149,-46.6273106,17z/data=!3m1!4b1!4m6!3m5!1s0x94ce5b220
-             3b99f37:0xe02451c8d4f252bc!8m2!3d-23.6393149!4d-46.6273106!16s%2Fg%2F11_ylt946?entry=ttu&g_ep=EgoyMDI2
-            MTExNS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">Ver no Google
-                Maps </a>           
-        </div>
-
-
-
-
-    </section>
-</main>
-
-<div class="chamada-footer">
-    <p>
-        Fique por dentro de tudo que ainda está por vir no
-        <strong>Viva <em class="sp">SP!</em></strong> ferramentas ainda virão
-        para sua praticidade e segurança!
-    </p>
-</div>
-
-<footer class="footer">
-
-    <div class="footer-logo">
-
-        <div class="vivaspfooter">
-        <h2>VIVA SP</h2>
-        <p>Vivendo com a viagem certa</p></div>
-
-        <div class="redes-sociais-footer">
-
-    <!-- Instagram -->
-    <a href="https://www.instagram.com/vivasp.platform/" target="_blank">
-        <i class="fa-brands fa-instagram"></i>
-    </a>
-
-    <!-- Linktree -->
-    <a href="https://linktr.ee/vivasp.platform" target="_blank">
-        <i class="fa-solid fa-link"></i>
-    </a>
-
-    <!-- github -->
-    <a href="https://github.com/giovannagso6/turismo.proa" target="_blank">
-        <i class="fa-brands fa-github"></i>
-    </a>
-
-</div>
-        <p class="copyright">Copyright © 2026 VivaSP</p>
-    </div>
-
-    <div class="footer-links">
-        <h3>Empresa</h3>
-        <ul>
-            <li><a href="sobre.html">Sobre</a></li>
-            <li><a href="#">Termos de uso</a></li>
-            <li><a href="#">Responsáveis técnicos</a></li>
-        </ul>
-    </div>
-
-    <div class="footer-links">
-        <h3>Fale conosco</h3>
-        <ul>
-            <li><a href="contatos.html">Contato</a></li>
-            <li><a href="contatos.html">Dúvidas</a></li>
-            <li><a href="#">Parceiros e contribuidores</a></li>
-        </ul>
-    </div>
-
-    <div class="footer-newsletter">
-        <h3>Esteja por dentro das <strong>novidades!</strong></h3>
-
-        <form>
-            <input type="email" id="email" placeholder="Seu E-mail" required>
-            <button type="submit">Me inscrever</button>
-        </form>
-
-        <em>Políticas e termos de uso</em>
-    </div>
-
-</footer>
-
-    <!-- Botão do modo noturno -->
-    <button type="button" id="btn-tema" class="btn-tema" aria-label="Ativar modo noturno">
-        <i class="fa-solid fa-moon"></i>
+    <button type="button" id="btn-topo" class="btn-topo" aria-label="Voltar ao topo">
+        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
     </button>
 
     <script src="js/script.js"></script>
+    <script src="js/rotas.js"></script>
 </body>
 </html>

@@ -1,0 +1,403 @@
+.pagina-sobre {
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: 'Poppins', system-ui, sans-serif;
+}
+
+.pagina-sobre .sobre-main {
+    width: min(1280px, calc(100% - 48px));
+    margin: 0 auto;
+    padding: 48px 0 88px;
+}
+
+.pagina-sobre .sobre-hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: 32px;
+    min-height: 380px;
+    padding: clamp(36px, 6vw, 76px);
+    overflow: hidden;
+    border-radius: 30px;
+    background:
+        radial-gradient(circle at 100% 0, rgba(194, 79, 126, 0.38), transparent 38%),
+        linear-gradient(125deg, #211c5c 0%, var(--azul) 58%, #563078 100%);
+    color: var(--branco);
+}
+
+.pagina-sobre .sobre-hero-copy {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+}
+
+.pagina-sobre .sobre-eyebrow {
+    margin: 0 0 12px;
+    color: var(--azul);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+}
+
+.pagina-sobre .sobre-hero .sobre-eyebrow {
+    color: var(--amarelo);
+}
+
+.pagina-sobre .sobre-hero h1 {
+    margin: 0;
+    color: var(--branco);
+    font-size: clamp(2.35rem, 5vw, 4.2rem);
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    line-height: 1.08;
+    text-wrap: balance;
+}
+
+.pagina-sobre .sobre-hero-copy > p:not(.sobre-eyebrow) {
+    max-width: 56ch;
+    margin: 18px 0 0;
+    color: rgba(252, 254, 254, 0.9);
+    font-size: 1.05rem;
+    line-height: 1.75;
+}
+
+.pagina-sobre .sobre-hero-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 26px;
+}
+
+.pagina-sobre .sobre-botao {
+    display: inline-flex;
+    min-height: 46px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 11px 17px;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.pagina-sobre .sobre-botao:hover {
+    transform: translateY(-2px);
+}
+
+.pagina-sobre .sobre-botao-destaque {
+    background: var(--amarelo);
+    color: var(--azul);
+}
+
+.pagina-sobre .sobre-botao-destaque:hover {
+    background: #ffd39e;
+}
+
+.pagina-sobre .sobre-botao-contorno {
+    border-color: rgba(255, 255, 255, 0.55);
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--branco);
+}
+
+.pagina-sobre .sobre-botao-contorno:hover {
+    background: rgba(255, 255, 255, 0.17);
+}
+
+.pagina-sobre .sobre-projeto {
+    padding-top: 76px;
+}
+
+.pagina-sobre .sobre-introducao {
+    max-width: 790px;
+    margin: 0 auto 34px;
+    text-align: center;
+}
+
+.pagina-sobre .sobre-introducao h2,
+.pagina-sobre .sobre-equipe-cabecalho h2,
+.pagina-sobre .sobre-cta h2 {
+    margin: 0;
+    color: var(--azul);
+    font-size: clamp(1.7rem, 3.2vw, 2.45rem);
+    letter-spacing: -0.04em;
+    line-height: 1.2;
+    text-wrap: balance;
+}
+
+.pagina-sobre .sobre-introducao > p:last-child {
+    margin: 16px 0 0;
+    color: var(--texto);
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+.pagina-sobre .sobre-pilares {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.pagina-sobre .sobre-pilar {
+    min-width: 0;
+    padding: 26px;
+    border: 1px solid rgba(51, 49, 124, 0.1);
+    border-bottom: 3px solid var(--amarelo);
+    border-radius: 18px;
+    background: var(--fundo-card);
+    box-shadow: 0 8px 26px rgba(36, 31, 92, 0.06);
+}
+
+.pagina-sobre .sobre-pilar-icone {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    border-radius: 14px;
+    background: rgba(194, 79, 126, 0.1);
+    color: var(--rosa);
+    font-size: 1.2rem;
+}
+
+.pagina-sobre .sobre-pilar h3 {
+    margin: 18px 0 8px;
+    color: var(--azul);
+    font-size: 1.15rem;
+}
+
+.pagina-sobre .sobre-pilar p {
+    margin: 0;
+    color: var(--texto);
+    font-size: 0.93rem;
+    line-height: 1.75;
+}
+
+.pagina-sobre .sobre-equipe {
+    padding-top: 82px;
+    scroll-margin-top: 28px;
+}
+
+.pagina-sobre .sobre-equipe-cabecalho {
+    margin-bottom: 28px;
+    text-align: center;
+}
+
+.pagina-sobre .sobre-equipe-cabecalho > p:last-child {
+    margin: 10px 0 0;
+    color: var(--texto);
+    font-size: 1rem;
+}
+
+.pagina-sobre .sobre-equipe-grade {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 20px;
+}
+
+.pagina-sobre .sobre-pessoa {
+    display: flex;
+    min-width: 0;
+    min-height: 245px;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 18px 20px;
+    border: 1px solid rgba(51, 49, 124, 0.1);
+    border-radius: 18px;
+    background: var(--fundo-card);
+    box-shadow: 0 8px 26px rgba(36, 31, 92, 0.06);
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pagina-sobre .sobre-pessoa:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(36, 31, 92, 0.12);
+}
+
+.pagina-sobre .sobre-pessoa > img {
+    width: 104px;
+    height: 104px;
+    flex: 0 0 auto;
+    border: 4px solid var(--amarelo);
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.pagina-sobre .sobre-pessoa h3 {
+    margin: 15px 0 5px;
+    color: var(--azul);
+    font-size: 1.02rem;
+    line-height: 1.4;
+}
+
+.pagina-sobre .sobre-pessoa > p {
+    min-height: 3em;
+    margin: 0;
+    color: var(--texto);
+    font-size: 0.84rem;
+    line-height: 1.5;
+}
+
+.pagina-sobre .sobre-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-top: 76px;
+    padding: 32px clamp(22px, 5vw, 48px);
+    border-radius: 20px;
+    background:
+        radial-gradient(circle at 100% 0, rgba(194, 79, 126, 0.34), transparent 40%),
+        linear-gradient(125deg, #211c5c, var(--azul) 65%, #563078);
+    color: var(--branco);
+}
+
+.pagina-sobre .sobre-cta .sobre-eyebrow {
+    color: var(--amarelo);
+}
+
+.pagina-sobre .sobre-cta h2 {
+    color: var(--branco);
+}
+
+.pagina-sobre .sobre-cta div > p:last-child {
+    margin: 9px 0 0;
+    color: rgba(252, 254, 254, 0.88);
+    font-size: 0.94rem;
+    line-height: 1.6;
+}
+
+.pagina-sobre .sobre-cta .sobre-botao {
+    flex-shrink: 0;
+}
+
+.pagina-sobre a:focus-visible {
+    outline: 3px solid var(--rosa);
+    outline-offset: 3px;
+}
+
+html.dark .pagina-sobre .sobre-introducao h2,
+html.dark .pagina-sobre .sobre-equipe-cabecalho h2,
+html.dark .pagina-sobre .sobre-pilar h3,
+html.dark .pagina-sobre .sobre-pessoa h3 {
+    color: var(--branco);
+}
+
+html.dark .pagina-sobre .sobre-eyebrow {
+    color: var(--amarelo);
+}
+
+html.dark .pagina-sobre .sobre-pilar,
+html.dark .pagina-sobre .sobre-pessoa {
+    border-color: rgba(255, 255, 255, 0.1);
+    border-bottom-color: var(--amarelo);
+}
+
+@media (max-width: 1050px) {
+    .pagina-sobre .sobre-equipe-grade {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 800px) {
+    .pagina-sobre .sobre-hero {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+        min-height: 340px;
+    }
+
+    .pagina-sobre .sobre-pilares {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .pagina-sobre .sobre-pilar {
+        padding: 22px;
+    }
+}
+
+@media (max-width: 620px) {
+    .pagina-sobre .sobre-main {
+        width: min(100% - 36px, 600px);
+        padding: 28px 0 60px;
+    }
+
+    .pagina-sobre .sobre-hero {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 32px 26px;
+        border-radius: 24px;
+    }
+
+    .pagina-sobre .sobre-projeto {
+        padding-top: 56px;
+    }
+
+    .pagina-sobre .sobre-equipe {
+        padding-top: 60px;
+    }
+
+    .pagina-sobre .sobre-equipe-grade {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .pagina-sobre .sobre-pessoa {
+            min-height: 225px;
+        padding: 20px 12px 16px;
+    }
+
+    .pagina-sobre .sobre-pessoa > img {
+        width: 88px;
+        height: 88px;
+    }
+
+    .pagina-sobre .sobre-cta {
+        align-items: flex-start;
+        flex-direction: column;
+        margin-top: 56px;
+    }
+}
+
+@media (max-width: 390px) {
+    .pagina-sobre .sobre-main {
+        width: calc(100% - 28px);
+    }
+
+    .pagina-sobre .sobre-hero {
+        padding: 28px 20px;
+    }
+
+    .pagina-sobre .sobre-hero h1 {
+        font-size: clamp(2rem, 10vw, 2.55rem);
+    }
+
+    .pagina-sobre .sobre-equipe-grade {
+        grid-template-columns: 1fr;
+    }
+
+    .pagina-sobre .sobre-pessoa {
+        min-height: 0;
+    }
+
+    .pagina-sobre .sobre-pessoa > p {
+        min-height: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pagina-sobre .sobre-botao,
+    .pagina-sobre .sobre-pessoa {
+        transition: none;
+    }
+
+    .pagina-sobre .sobre-botao:hover,
+    .pagina-sobre .sobre-pessoa:hover {
+        transform: none;
+    }
+}

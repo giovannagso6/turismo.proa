@@ -59,18 +59,7 @@ html.dark .pagina-inicio {
 
 /* Logo */
 .pagina-inicio .logo {
-    margin-right: auto;
     line-height: 1.15;
-}
-
-.pagina-inicio .logo-viva,
-.pagina-inicio .logo-sp {
-    display: inline-block;
-    font-family: 'Times New Roman', Times, serif;
-}
-
-.pagina-inicio .logo-viva {
-    color: black;
 }
 
 .pagina-inicio .header nav ul {
@@ -83,7 +72,7 @@ html.dark .pagina-inicio {
 
 .pagina-inicio .nav-item a[aria-current="page"] {
     box-shadow: inset 0 -2px 0 var(--amarelo);
-    border-radius: 0;
+    border-radius: 8px !important;
 }
 
 .pagina-inicio .header-acoes {
@@ -137,10 +126,6 @@ html.dark .pagina-inicio .footer {
         linear-gradient(90deg, var(--amarelo), var(--rosa), var(--azul));
 }
 
-html.dark .pagina-inicio .vivaspfooter {
-    background: #e8e7ec;
-}
-
 .pagina-inicio .menu-toggle {
     display: none;
 }
@@ -182,26 +167,6 @@ html.dark .pagina-inicio .vivaspfooter {
     background:
         linear-gradient(90deg, rgba(21, 21, 21, 0.4) 0%, rgba(21, 21, 21, 0.42) 52%, rgba(21, 21, 21, 0) 85%),
         linear-gradient(90deg, rgba(42, 36, 111, 0.64) 0%, rgba(90, 44, 112, 0.5) 48%, rgba(194, 79, 126, 0.32) 75%, rgba(243, 186, 116, 0.24) 100%);
-}
-
-/* Botão de pausar o banner */
-.banner-pausa {
-    position: absolute;
-    z-index: 2;
-    right: 20px;
-    bottom: 20px;
-    width: 44px;
-    height: 44px;
-    border: 1px solid rgba(252, 254, 254, 0.5);
-    border-radius: 50%;
-    background: rgba(21, 21, 21, 0.6);
-    color: var(--branco);
-    font-size: 15px;
-    cursor: pointer;
-}
-
-.banner-pausa:hover {
-    background: var(--rosa);
 }
 
 .pagina-inicio #inicio .container {
@@ -254,30 +219,8 @@ html.dark .pagina-inicio .vivaspfooter {
     margin-bottom: 28px;
 }
 
-.carrossel-botoes {
-    display: flex;
-    gap: 10px;
-}
-
-.carrossel-botoes button {
-    width: 46px;
-    height: 46px;
-    border: 1px solid var(--borda);
-    border-radius: 50%;
-    background: var(--fundo-card);
-    color: var(--texto);
-    font-size: 16px;
-    cursor: pointer;
-    transition: background-color .2s, color .2s;
-}
-
-.carrossel-botoes button:hover {
-    background: var(--rosa);
-    color: var(--branco);
-}
-
 .carrossel-trilho {
-    --largura: min(760px, 82vw);
+    --largura: min(1200px, 90vw);
 
     position: relative;
     display: flex;
@@ -541,50 +484,12 @@ html.dark .pagina-inicio .vivaspfooter {
     font-family: inherit;
 }
 
-.pagina-inicio .footer-newsletter form {
-    width: 100%;
-    background: none;
-    text-align: left;
-}
-
-.pagina-inicio .footer-newsletter input {
-    background: var(--branco);
-    color: var(--preto);
-    color-scheme: light;
-}
-
 .pagina-inicio .footer-links ul {
     padding: 0;
 }
 
 .pagina-inicio .footer-links {
     font-size: 17px;
-}
-
-/* Botão de voltar ao topo */
-.btn-topo {
-    position: fixed;
-    right: 20px;
-    bottom: 20px;
-    z-index: 800;
-    width: 50px;
-    height: 50px;
-    border: 2px solid var(--branco);
-    border-radius: 50%;
-    background: var(--rosa);
-    color: var(--branco);
-    font-size: 18px;
-    cursor: pointer;
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(12px);
-    transition: opacity .3s, transform .3s, visibility .3s;
-}
-
-.btn-topo.visivel {
-    opacity: 1;
-    visibility: visible;
-    transform: none;
 }
 
 /* Responsividade */
@@ -640,11 +545,6 @@ html.dark .pagina-inicio .vivaspfooter {
 }
 
 @media (max-width: 560px) {
-    .pagina-inicio .logo-viva,
-    .pagina-inicio .logo-sp {
-        font-size: 40px;
-    }
-
     .pagina-inicio #inicio {
         padding-top: 48px;
         padding-bottom: 88px;
@@ -658,10 +558,6 @@ html.dark .pagina-inicio .vivaspfooter {
 
     .slide a {
         aspect-ratio: 4 / 5;
-    }
-
-    .pagina-inicio .footer-newsletter form {
-        text-align: center;
     }
 
     .pagina-inicio .redes-sociais-footer {

@@ -27,7 +27,7 @@
         <div class="header-container">
             <!-- Logo VivaSP -->
             <a href="index.html" class="logo" aria-label="VivaSP Página Inicial">
-                <span class="logo-viva">Viva</span><span class="logo-sp">SP</span>
+                <img src="img/nome.png" alt="">
             </a>
 
             <!-- Menu de Navegação -->
@@ -48,6 +48,10 @@
                 <button type="button" id="btn-tema" class="btn-tema" aria-label="Ativar modo noturno">
                     <i class="fa-solid fa-moon"></i>
                 </button>
+                <a class="header-account" href="login.html" aria-label="Acessar ou criar uma conta"
+                   title="Acessar ou criar uma conta">
+                    <i class="fa-solid fa-user" aria-hidden="true"></i>
+                </a>
 
                 <button type="button" class="menu-toggle" id="menu-toggle"
                         aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">☰</button>
@@ -60,9 +64,6 @@
         <section id="inicio" class="section">
             <div class="banner-fotos" id="banner-fotos" aria-hidden="true"></div>
             <div class="overlay"></div>
-            <button type="button" id="banner-pausa" class="banner-pausa" aria-label="Pausar fotos do banner">
-                <i class="fa-solid fa-pause" aria-hidden="true"></i>
-            </button>
             <div class="container">
                 <span class="tag">Vivendo com a viagem certa</span>
 
@@ -121,12 +122,6 @@
         <section class="carrossel" id="carrossel" aria-roledescription="carrossel" aria-labelledby="carrossel-titulo">
             <div class="carrossel-topo">
                 <h2 id="carrossel-titulo">São Paulo <span class="gradiente">em imagens</span></h2>
-
-                <div class="carrossel-botoes">
-                    <button type="button" id="carrossel-pausa" aria-label="Pausar carrossel"><i class="fa-solid fa-pause" aria-hidden="true"></i></button>
-                    <button type="button" id="carrossel-anterior" aria-label="Imagem anterior"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
-                    <button type="button" id="carrossel-proximo" aria-label="Próxima imagem"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
-                </div>
             </div>
 
             <ul class="carrossel-trilho" id="carrossel-trilho" tabindex="0" aria-label="Fotos de São Paulo">
@@ -324,7 +319,9 @@
     <div class="footer-logo">
 
         <div class="vivaspfooter">
-        <h2>VIVA SP</h2>
+        <a href="index.html" aria-label="Voltar para a página inicial">
+            <img src="img/nome.png" alt="VivaSP - Uma cidade feita para você!">
+        </a>
         <p>Vivendo com a viagem certa</p></div>
 
         <div class="redes-sociais-footer">
@@ -370,7 +367,7 @@
         <h3>Esteja por dentro das <strong>novidades!</strong></h3>
 
         <form>
-            <input type="email" id="email" placeholder="Seu E-mail" required>
+            <input type="email" id="footer-email" aria-label="Seu e-mail" placeholder="Seu E-mail" required>
             <button type="submit">Me inscrever</button>
         </form>
 

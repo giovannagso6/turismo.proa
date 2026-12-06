@@ -4,142 +4,217 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>VivaSP | Login</title>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
-<body>
-
-    <!-- Cabeçalho que vocês já têm -->
+<body class="pagina-login">
     <header class="header">
-        <a href="index.html" class="logo">VivaSP</a>
+        <div class="header-container">
+            <a href="index.html" class="logo" aria-label="VivaSP Página Inicial">
+                <img src="img/nome.png" alt="">
+            </a>
 
-        <button class="menu-toggle" id="menu-toggle"
-                aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
-            ☰
-        </button>
+            <nav class="nav-menu" id="menu" aria-label="Navegação principal">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="login.html" aria-current="page">Login</a></li>
+                    <li class="nav-item"><a href="index.html">Início</a></li>
+                    <li class="nav-item"><a href="sobre.html">Sobre</a></li>
+                    <li class="nav-item"><a href="eventos.html">Eventos</a></li>
+                    <li class="nav-item"><a href="rotas.html">Rotas</a></li>
+                    <li class="nav-item"><a href="mapa.html">Mapa</a></li>
+                    <li class="nav-item"><a href="contatos.html">Contatos</a></li>
+                </ul>
+            </nav>
 
-        <nav class="nav" id="menu">
-            <ul>
-                <li><a href="index.html">Início</a></li>
-                <li><a href="eventos.html">Eventos</a></li>
-                <li><a href="rotas.html">Rotas</a></li>
-                <li><a href="mapa.html">Mapa</a></li>
-                <li><a href="equipe.html">Equipe</a></li>
-            </ul>
-        </nav>
+            <div class="header-acoes">
+                <button type="button" id="btn-tema" class="btn-tema" aria-label="Ativar modo noturno">
+                    <i class="fa-solid fa-moon" aria-hidden="true"></i>
+                </button>
+                <a class="header-account" href="login.html" aria-label="Acessar ou criar uma conta"
+                   title="Acessar ou criar uma conta">
+                    <i class="fa-solid fa-user" aria-hidden="true"></i>
+                </a>
+                <button type="button" class="menu-toggle" id="menu-toggle"
+                        aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">☰</button>
+            </div>
+        </div>
     </header>
 
-    <!-- Conteúdo dividido igual ao Figma -->
     <main class="auth-wrapper">
-        <!-- Lado Esquerdo: Foto de SP -->
-        <section class="auth-banner">
+        <section class="auth-banner" aria-labelledby="auth-banner-title">
             <div class="auth-banner-overlay"></div>
+            <div class="auth-banner-content">
+                <p class="auth-eyebrow">Viva São Paulo</p>
+                <h1 id="auth-banner-title">Descubra uma cidade que sempre surpreende.</h1>
+                <p>Entre para planejar seus passeios e encontrar novas experiências pela cidade.</p>
+            </div>
         </section>
 
-        <!-- Lado Direito: Logo + Abas + Formulário -->
-        <section class="auth-content">
+        <section class="auth-content" aria-labelledby="auth-title">
             <div class="auth-container">
-                
-                <div class="auth-logo">
-                    <span class="logo-viva">Viva</span><span class="logo-sp">SP</span>
+                <p class="auth-eyebrow">Bem-vindo ao VivaSP</p>
+                <h2 id="auth-title">Acesse ou crie sua conta</h2>
+                <p class="auth-intro">Guarde seus lugares favoritos e organize suas próximas descobertas.</p>
+
+                <div class="auth-tabs" role="tablist" aria-label="Acesso à conta">
+                    <button type="button" id="tab-login" class="tab-btn active" role="tab"
+                            aria-selected="true" aria-controls="form-login" data-tab="login">Entrar</button>
+                    <button type="button" id="tab-cadastro" class="tab-btn" role="tab"
+                            aria-selected="false" aria-controls="form-cadastro" data-tab="cadastro">Criar conta</button>
                 </div>
 
-                <!-- Abas -->
-                <div class="auth-tabs">
-                    <button type="button" class="tab-btn active" data-tab="login">Logar</button>
-                    <button type="button" class="tab-btn" data-tab="cadastro">Cadastrar</button>
-                </div>
-
-                <!-- Aba 1: LOGAR -->
-                <form id="form-login" class="auth-form active">
+                <form id="form-login" class="auth-form active" role="tabpanel" aria-labelledby="tab-login">
                     <div class="input-group">
                         <label for="username">E-mail ou Login</label>
-                        <input type="text" id="username" placeholder="LeroLero@gmail.com" required>
+                        <input type="text" id="username" name="username" placeholder="seuemail@exemplo.com"
+                               autocomplete="username" required>
                     </div>
 
                     <div class="input-group">
                         <label for="password">Senha</label>
                         <div class="password-wrapper">
-                            <input type="password" id="password" placeholder="***************" required>
-                            <button type="button" class="toggle-eye" aria-label="Mostrar senha">👁</button>
+                            <input type="password" id="password" name="password" placeholder="Sua senha"
+                                   autocomplete="current-password" required>
+                            <button type="button" class="toggle-eye" aria-label="Mostrar senha">◉</button>
                         </div>
                     </div>
 
                     <button type="submit" class="btn-submit">Entrar</button>
                 </form>
 
-                <!-- Aba 2: CADASTRAR (Igual ao print do Figma) -->
-                <form id="form-cadastro" class="auth-form">
+                <form id="form-cadastro" class="auth-form" role="tabpanel" aria-labelledby="tab-cadastro">
                     <div class="input-group">
                         <label for="cad-nome">Nome Completo</label>
-                        <input type="text" id="cad-nome" placeholder="LeroLero Silva Ferraz" required>
+                        <input type="text" id="cad-nome" name="name" placeholder="Seu nome completo"
+                               autocomplete="name" required>
                     </div>
 
                     <div class="input-group">
                         <label for="cad-email">E-mail</label>
-                        <input type="email" id="cad-email" placeholder="LeroLero@gmail.com" required>
+                        <input type="email" id="cad-email" name="email" placeholder="seuemail@exemplo.com"
+                               autocomplete="email" required>
                     </div>
 
                     <div class="input-group">
                         <label for="cad-nasc">Data de nascimento</label>
-                        <input type="text" id="cad-nasc" placeholder="00/00/0000" required>
+                        <input type="date" id="cad-nasc" name="birthdate" autocomplete="bday" required>
                     </div>
 
                     <div class="input-group">
                         <label for="cad-senha">Senha</label>
                         <div class="password-wrapper">
-                            <input type="password" id="cad-senha" placeholder="***************" required>
-                            <button type="button" class="toggle-eye" aria-label="Mostrar senha">👁</button>
+                            <input type="password" id="cad-senha" name="new-password" placeholder="Crie uma senha"
+                                   autocomplete="new-password" required>
+                            <button type="button" class="toggle-eye" aria-label="Mostrar senha">◉</button>
                         </div>
                     </div>
 
                     <div class="input-group">
                         <label for="cad-confirma">Confirmar Senha</label>
                         <div class="password-wrapper">
-                            <input type="password" id="cad-confirma" placeholder="***************" required>
-                            <button type="button" class="toggle-eye" aria-label="Mostrar senha">👁</button>
+                            <input type="password" id="cad-confirma" name="confirm-password" placeholder="Repita sua senha"
+                                   autocomplete="new-password" required>
+                            <button type="button" class="toggle-eye" aria-label="Mostrar senha">◉</button>
                         </div>
                     </div>
 
                     <button type="submit" class="btn-submit">Cadastrar</button>
                 </form>
-
             </div>
         </section>
     </main>
 
+    <div class="chamada-footer">
+        <p>
+            Fique por dentro de tudo que ainda está por vir no
+            <strong>Viva <em class="sp">SP!</em></strong> ferramentas ainda virão
+            para sua praticidade e segurança!
+        </p>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-logo">
+            <div class="vivaspfooter">
+                <a href="index.html" aria-label="Voltar para a página inicial">
+                    <img src="img/nome.png" alt="VivaSP - Uma cidade feita para você!">
+                </a>
+                <p>Vivendo com a viagem certa</p>
+            </div>
+
+            <div class="redes-sociais-footer">
+                <a href="https://www.instagram.com/vivasp.platform/" target="_blank" rel="noopener noreferrer"
+                   aria-label="Instagram VivaSP"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+                <a href="https://linktr.ee/vivasp.platform" target="_blank" rel="noopener noreferrer"
+                   aria-label="Linktree VivaSP"><i class="fa-solid fa-link" aria-hidden="true"></i></a>
+                <a href="https://github.com/giovannagso6/turismo.proa" target="_blank" rel="noopener noreferrer"
+                   aria-label="GitHub do VivaSP"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+            </div>
+            <p class="copyright">Copyright © 2026 VivaSP</p>
+        </div>
+
+        <div class="footer-links">
+            <h3>Empresa</h3>
+            <ul>
+                <li><a href="sobre.html">Sobre</a></li>
+                <li><a href="#">Termos de uso</a></li>
+                <li><a href="#">Responsáveis técnicos</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-links">
+            <h3>Fale conosco</h3>
+            <ul>
+                <li><a href="contatos.html">Contato</a></li>
+                <li><a href="contatos.html">Dúvidas</a></li>
+                <li><a href="#">Parceiros e contribuidores</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-newsletter">
+            <h3>Esteja por dentro das <strong>novidades!</strong></h3>
+            <form>
+                <input type="email" id="footer-email" aria-label="Seu e-mail" placeholder="Seu E-mail" required>
+                <button type="submit">Me inscrever</button>
+            </form>
+            <em>Políticas e termos de uso</em>
+        </div>
+    </footer>
+
+    <button type="button" id="btn-topo" class="btn-topo" aria-label="Voltar ao topo">
+        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <script src="js/script.js"></script>
     <script>
-        // Menu hamburger que vocês já têm
-        const botao = document.getElementById("menu-toggle");
-        const menu = document.getElementById("menu");
-
-        botao.addEventListener("click", () => {
-            const aberto = menu.classList.toggle("aberto");
-            botao.setAttribute("aria-expanded", aberto);
-        });
-
-        // Troca entre Logar e Cadastrar
         const tabs = document.querySelectorAll('.tab-btn');
         const forms = document.querySelectorAll('.auth-form');
 
         tabs.forEach(tab => {
             tab.addEventListener('click', () => {
-                tabs.forEach(t => t.classList.remove('active'));
-                forms.forEach(f => f.classList.remove('active'));
-                tab.classList.add('active');
-                document.getElementById(`form-${tab.dataset.tab}`).classList.add('active');
+                tabs.forEach(button => {
+                    const selected = button === tab;
+                    button.classList.toggle('active', selected);
+                    button.setAttribute('aria-selected', selected);
+                });
+                forms.forEach(form => {
+                    form.classList.toggle('active', form.id === `form-${tab.dataset.tab}`);
+                });
             });
         });
 
-        // Olhinho para ver/esconder senha
         document.querySelectorAll('.toggle-eye').forEach(btn => {
             btn.addEventListener('click', () => {
                 const input = btn.previousElementSibling;
-                input.type = input.type === 'password' ? 'text' : 'password';
+                const mostrar = input.type === 'password';
+                input.type = mostrar ? 'text' : 'password';
+                btn.setAttribute('aria-label', mostrar ? 'Ocultar senha' : 'Mostrar senha');
             });
         });
 
-        // Validação do login que vocês já criaram
         document.getElementById("form-login").addEventListener("submit", (e) => {
             e.preventDefault();
             const login = document.getElementById("username").value;

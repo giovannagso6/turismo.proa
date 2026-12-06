@@ -1,0 +1,278 @@
+.pagina-login {
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+    background: var(--fundo);
+    color: var(--texto);
+}
+
+.pagina-login .auth-wrapper {
+    display: grid;
+    width: 100%;
+    max-width: 1280px;
+    flex: 1;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    align-items: stretch;
+    gap: clamp(32px, 5vw, 72px);
+    margin: 0 auto;
+    padding: clamp(32px, 5vw, 64px);
+}
+
+.pagina-login .auth-banner {
+    position: relative;
+    display: flex;
+    min-height: 560px;
+    align-items: flex-end;
+    overflow: hidden;
+    border-radius: 28px;
+    background: url("../img/muralbecodobatman.webp") center / cover no-repeat;
+    color: var(--branco);
+    isolation: isolate;
+}
+
+.pagina-login .auth-banner-overlay {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(20, 18, 54, 0.08) 12%, rgba(20, 18, 54, 0.9) 100%);
+}
+
+.pagina-login .auth-banner-content {
+    max-width: 560px;
+    padding: clamp(28px, 5vw, 52px);
+}
+
+.pagina-login .auth-eyebrow {
+    margin: 0 0 10px;
+    color: var(--rosa);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.pagina-login .auth-banner .auth-eyebrow {
+    color: var(--amarelo);
+}
+
+.pagina-login .auth-banner h1 {
+    margin: 0 0 14px;
+    font-size: clamp(2rem, 3.8vw, 3.2rem);
+    line-height: 1.12;
+    text-wrap: balance;
+}
+
+.pagina-login .auth-banner-content > p:last-child {
+    max-width: 42ch;
+    margin: 0;
+    color: rgba(252, 254, 254, 0.88);
+    line-height: 1.7;
+}
+
+.pagina-login .auth-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pagina-login .auth-container {
+    width: min(100%, 520px);
+    padding: clamp(24px, 4vw, 44px);
+    border: 1px solid rgba(42, 36, 111, 0.1);
+    border-radius: 24px;
+    background: var(--fundo-card);
+    box-shadow: 0 18px 50px rgba(42, 36, 111, 0.1);
+}
+
+.pagina-login .auth-container h2 {
+    margin: 0;
+    color: var(--azul);
+    font-size: clamp(1.6rem, 2.5vw, 2rem);
+    line-height: 1.2;
+}
+
+.pagina-login .auth-intro {
+    margin: 10px 0 24px;
+    color: var(--cinza);
+    line-height: 1.6;
+}
+
+.pagina-login .auth-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 24px;
+    padding: 5px;
+    border-radius: 14px;
+    background: var(--fundo-secundario);
+}
+
+.pagina-login .tab-btn {
+    min-height: 44px;
+    padding: 10px 14px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--texto);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+.pagina-login .tab-btn.active {
+    background: var(--azul);
+    color: var(--branco);
+    box-shadow: 0 4px 12px rgba(42, 36, 111, 0.2);
+}
+
+.pagina-login .auth-form {
+    display: none;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    text-align: left;
+}
+
+.pagina-login .auth-form.active {
+    display: grid;
+    gap: 18px;
+}
+
+.pagina-login .input-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--texto);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.pagina-login .input-group input {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid rgba(42, 36, 111, 0.2);
+    border-radius: 12px;
+    outline: none;
+    background: var(--fundo);
+    color: var(--texto);
+    font: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.pagina-login .input-group input:focus {
+    border-color: var(--rosa);
+    box-shadow: 0 0 0 3px rgba(194, 79, 126, 0.16);
+}
+
+.pagina-login .password-wrapper {
+    position: relative;
+}
+
+.pagina-login .password-wrapper input {
+    padding-right: 52px;
+}
+
+.pagina-login .toggle-eye {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    transform: translateY(-50%);
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--azul);
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.pagina-login .toggle-eye:hover {
+    background: rgba(42, 36, 111, 0.08);
+}
+
+.pagina-login .btn-submit {
+    min-height: 48px;
+    margin-top: 4px;
+    padding: 12px 18px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--azul);
+    color: var(--branco);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.pagina-login .btn-submit:hover {
+    transform: translateY(-1px);
+    background: var(--rosa);
+}
+
+.pagina-login .auth-form :focus-visible,
+.pagina-login .auth-tabs :focus-visible {
+    outline: 3px solid var(--amarelo);
+    outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+    .pagina-login .auth-wrapper {
+        max-width: 760px;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+    }
+
+    .pagina-login .auth-banner {
+        min-height: 300px;
+    }
+
+    .pagina-login .auth-banner-content {
+        padding: 32px;
+    }
+}
+
+@media (max-width: 560px) {
+    .pagina-login .auth-wrapper {
+        gap: 20px;
+        padding: 24px 18px 36px;
+    }
+
+    .pagina-login .auth-banner {
+        min-height: 230px;
+        border-radius: 20px;
+    }
+
+    .pagina-login .auth-banner-content {
+        padding: 24px;
+    }
+
+    .pagina-login .auth-banner h1 {
+        font-size: 1.8rem;
+    }
+
+    .pagina-login .auth-container {
+        padding: 24px 20px;
+        border-radius: 20px;
+    }
+
+    .pagina-login .auth-form.active {
+        gap: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pagina-login *,
+    .pagina-login *::before,
+    .pagina-login *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}

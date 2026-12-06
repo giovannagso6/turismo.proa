@@ -7,7 +7,7 @@
     <title>VivaSP | Contatos</title>
     
     <!-- Estilos CSS -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Poppins:wght@600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/contato.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
@@ -20,11 +20,11 @@
         <div class="header-container">
             <!-- Logo VivaSP -->
             <a href="index.html" class="logo" aria-label="VivaSP Página Inicial">
-                <span class="logo-viva">Viva</span><span class="logo-sp">SP</span>
+                <img src="img/nome.png" alt="">
             </a>
 
             <!-- Menu de Navegação -->
-            <nav class="nav-menu" aria-label="Navegação principal">
+            <nav class="nav-menu" id="menu" aria-label="Navegação principal">
                 <ul class="nav-list">
                         
                     <li class="nav-item">
@@ -52,11 +52,23 @@
                     </li>
                    
                 <li class="nav-item">
-                        <a href="contatos.html">Contatos</a>
-                    </li>
+                    <a href="contatos.html" aria-current="page">Contatos</a>
+                </li>
 
                 </ul>
             </nav>
+
+            <div class="header-acoes">
+                <button type="button" id="btn-tema" class="btn-tema" title="Alternar modo claro e noturno" aria-label="Ativar modo noturno">
+                <i class="fa-solid fa-moon" aria-hidden="true"></i>
+                </button>
+                <a class="header-account" href="login.html" aria-label="Acessar ou criar uma conta"
+                   title="Acessar ou criar uma conta">
+                    <i class="fa-solid fa-user" aria-hidden="true"></i>
+                </a>
+                <button type="button" class="menu-toggle" id="menu-toggle"
+                    aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">☰</button>
+            </div>
         </div>
     </header>
 
@@ -204,7 +216,9 @@
     <div class="footer-logo">
 
         <div class="vivaspfooter">
-        <h2>VIVA SP</h2>
+        <a href="index.html" aria-label="Voltar para a página inicial">
+            <img src="img/nome.png" alt="VivaSP - Uma cidade feita para você!">
+        </a>
         <p>Vivendo com a viagem certa</p></div>
 
         <div class="redes-sociais-footer">
@@ -250,18 +264,18 @@
         <h3>Esteja por dentro das <strong>novidades!</strong></h3>
 
         <form>
-            <input type="email" id="email-newsletter" aria-label="Seu e-mail" placeholder="Seu E-mail" required>
+            <input type="email" id="footer-email" aria-label="Seu e-mail" placeholder="Seu E-mail" required>
             <button type="submit">Me inscrever</button>
         </form>
 
         <em>Políticas e termos de uso</em>
     </div>
 
-<!-- Botão do modo claro/noturno (o script.js liga esse botão) -->
-        <button type="button" id="btn-tema" class="btn-tema" title="Alternar modo claro e noturno" aria-label="Ativar modo noturno">
-            <i class="fa-solid fa-moon"></i>
-        </button>
 </footer>
+
+    <button type="button" id="btn-topo" class="btn-topo" aria-label="Voltar ao topo">
+        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+    </button>
 
     <script src="js/script.js"></script>
     <script src="js/validacao.js"></script>

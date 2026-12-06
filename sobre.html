@@ -1,253 +1,196 @@
-<!-- <!DOCTYPE html>-->
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VivaSP | Início</title>
-    
+    <title>VivaSP | Sobre</title>
+
     <!-- Estilos CSS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/sobre.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
-</head>
-
-    <!-- mapa -->
-     <div class="mapBox"></div>
+ </head>
+<body class="pagina-sobre">
 
     <!-- CABEÇALHO & NAVEGAÇÃO PRINCIPAL -->
 
     <header class="header">
-         <button class="menu-toggle" id="menu-toggle"
-            aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
-      ☰
-    </button>
         <div class="header-container">
-            <!-- Logo VivaSP -->
-            <a href="#" class="logo" aria-label="VivaSP Página Inicial">
-                <span class="logo-viva">Viva</span><span class="logo-sp">SP</span>
+            <a href="index.html" class="logo" aria-label="VivaSP Página Inicial">
+                <img src="img/nome.png" alt="">
             </a>
 
-            <!-- Menu de Navegação -->
-            <nav class="nav-menu" aria-label="Navegação principal">
+            <nav class="nav-menu" id="menu" aria-label="Navegação principal">
                 <ul class="nav-list">
-                    <li class="nav-item active">
-                        <span class="nav-dot" aria-hidden="true"></span>
-                         
-                        <li class="nav-item">
-                        <a href="login.html">Login</a>
-                    </li>
-                         <li class="nav-item">
-                        <a href="index.html">Inicio</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a href="sobre.html">Sobre</a>
-                    </li>
-                    
-                    <li class="nav-item">
-                        <a href="eventos.html">Eventos</a>
-                    </li>
-                    
-                    <li class="nav-item">
-                        <a href="rotas.html">Rotas</a>
-                    </li>
-                     <li class="nav-item">
-                        <a href="mapa.html">Mapa</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="contatos.html">Contatos</a>
-                    </li>
-                    
+                    <li class="nav-item"><a href="login.html">Login</a></li>
+                    <li class="nav-item"><a href="index.html">Início</a></li>
+                    <li class="nav-item"><a href="sobre.html" aria-current="page">Sobre</a></li>
+                    <li class="nav-item"><a href="eventos.html">Eventos</a></li>
+                    <li class="nav-item"><a href="rotas.html">Rotas</a></li>
+                    <li class="nav-item"><a href="mapa.html">Mapa</a></li>
+                    <li class="nav-item"><a href="contatos.html">Contatos</a></li>
                 </ul>
             </nav>
+
+            <div class="header-acoes">
+                <button type="button" id="btn-tema" class="btn-tema" aria-label="Ativar modo noturno">
+                    <i class="fa-solid fa-moon" aria-hidden="true"></i>
+                </button>
+                <a class="header-account" href="login.html" aria-label="Acessar ou criar uma conta"
+                   title="Acessar ou criar uma conta">
+                    <i class="fa-solid fa-user" aria-hidden="true"></i>
+                </a>
+                <button type="button" class="menu-toggle" id="menu-toggle"
+                        aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">☰</button>
+            </div>
         </div>
     </header>
 
-    <body>
-
-
-        <section class="sobrenos">
-            <h1>Sobre o nosso projeto</h1>
-            <h2>Conheça o Viva SP</h2>
-
-            <img src="" alt="LogoVivaSP">
-<p> O VivaSP é um projeto desenvolvido com o objetivo de valorizar o turismo 
-na cidade de São Paulo, apresentando seus principais pontos turísticos,
- culturais e históricos.Nosso propósito é incentivar moradores e visitantes
-  a explorarem a diversidade que a capital paulista oferece, 
- proporcionando uma experiência de descoberta, lazer e conhecimento.
-Por meio de nosso site, reunimos informações sobre atrações turísticas, 
-endereços e opções de localização, facilitando o planejamento de passeios 
-e ajudando os visitantes a conhecerem melhor a cidade.</p>
-
- <h3>Nossa missão</h3>
-<p>Promover o turismo em São Paulo, destacando suas belezas,
- sua cultura e sua história, além de incentivar as pessoas a descobrirem
-  novos lugares e experiências.</p>
-
-<h3> Nossa visão</h3>
-
-<p>Ser uma plataforma informativa e acessível,que tenha cada vez mais usuários,
- que desperte o interesse pelo turismo paulistano e aproxime
-  as pessoas das riquezas da cidade.</p>
-
- <h3>Nosso projeto</h3>
-
-<p>O Viva SP foi desenvolvido por estudantes como parte de um projeto educacional 
-de Front-End do Instituto PROA, colocando em prática conhecimentos de desenvolvimento web, organização,
- criatividade e trabalho em equipe.</p>
-
-<p>Mais do que apresentar destinos, 
-queremos mostrar que São Paulo tem sempre algo novo para descobrir!</p>
-
-<strong>Viva São Paulo. Explore, descubra e surpreenda-se!</strong>
-
-</section>
-        
-
-        <section>
-        <h1>Conheça a equipe!</h1>
-       
-        <div class="dev">
-        <img src="img/rian.jpeg" alt="Dev Rian Andrade">
-            <h3>Rian Andrade</h3>
-            <p>Product Owner e</p>
-            <p>Designer UI/UX</p>
-
-            <div class="social-icons">
-    <a href=" https://www.linkedin.com/in/rian-andrade-costa/"
-       target="_blank">
-        <i class="fa-brands fa-linkedin"></i>
-    </a>
-
-    <a href="https://github.com/ACRian"
-       target="_blank">
-        <i class="fa-brands fa-github"></i>
-    </a>
-</div>
+<main class="sobre-main">
+    <section class="sobre-hero" aria-labelledby="sobre-titulo">
+        <div class="sobre-hero-copy">
+            <p class="sobre-eyebrow">QUEM SOMOS</p>
+            <h1 id="sobre-titulo">São Paulo tem sempre algo novo para descobrir.</h1>
+            <p>
+                O VivaSP aproxima moradores e visitantes dos lugares, histórias
+                e experiências que fazem a cidade ser única.
+            </p>
+            <div class="sobre-hero-acoes">
+                <a class="sobre-botao sobre-botao-destaque" href="rotas.html">
+                    Explorar rotas <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+                <a class="sobre-botao sobre-botao-contorno" href="#equipe">
+                    Conhecer a equipe
+                </a>
+            </div>
         </div>
-    
-        
-        <div class="dev">
-            <img src="img/tania.jpeg" alt="Dev Tânia Lima">
-            <h3>Tania Lima</h3>
+    </section>
+
+    <section class="sobre-projeto" aria-labelledby="projeto-titulo">
+        <div class="sobre-introducao">
+            <p class="sobre-eyebrow">NOSSO PROJETO</p>
+            <h2 id="projeto-titulo">Um convite para olhar a cidade de perto.</h2>
+            <p>
+                O VivaSP é um projeto criado para valorizar o turismo na cidade
+                de São Paulo. Reunimos informações sobre atrações turísticas,
+                culturais e históricas para ajudar moradores e visitantes a
+                planejar passeios e descobrir novas experiências.
+            </p>
+        </div>
+
+        <div class="sobre-pilares">
+            <article class="sobre-pilar">
+                <span class="sobre-pilar-icone" aria-hidden="true">
+                    <i class="fa-solid fa-compass"></i>
+                </span>
+                <h3>Nossa missão</h3>
+                <p>
+                    Promover o turismo em São Paulo, destacando suas belezas,
+                    sua cultura e sua história, e incentivando a descoberta
+                    de novos lugares e experiências.
+                </p>
+            </article>
+
+            <article class="sobre-pilar">
+                <span class="sobre-pilar-icone" aria-hidden="true">
+                    <i class="fa-solid fa-eye"></i>
+                </span>
+                <h3>Nossa visão</h3>
+                <p>
+                    Ser uma plataforma informativa e acessível que desperte
+                    o interesse pelo turismo paulistano e aproxime as pessoas
+                    das riquezas da cidade.
+                </p>
+            </article>
+
+            <article class="sobre-pilar">
+                <span class="sobre-pilar-icone" aria-hidden="true">
+                    <i class="fa-solid fa-laptop-code"></i>
+                </span>
+                <h3>Como nasceu</h3>
+                <p>
+                    Desenvolvido por estudantes como projeto educacional
+                    de Front-End do Instituto PROA, o VivaSP reúne aprendizado,
+                    criatividade e trabalho em equipe.
+                </p>
+            </article>
+        </div>
+    </section>
+
+    <section class="sobre-equipe" id="equipe" aria-labelledby="equipe-titulo">
+        <header class="sobre-equipe-cabecalho">
+            <p class="sobre-eyebrow">FEITO EM EQUIPE</p>
+            <h2 id="equipe-titulo">Quem faz o VivaSP</h2>
+            <p>Conheça as pessoas por trás do projeto.</p>
+        </header>
+
+        <div class="sobre-equipe-grade">
+            <article class="sobre-pessoa">
+                <img src="img/rian.jpeg" alt="Rian Andrade">
+                <h3>Rian Andrade</h3>
+                <p>Product Owner · Designer UI/UX</p>
+            </article>
+
+            <article class="sobre-pessoa">
+                <img src="img/tania.jpeg" alt="Tânia Lima">
+                <h3>Tânia Lima</h3>
                 <p>Desenvolvedora Front-End</p>
+            </article>
 
-                <div class="social-icons">
-    <a href="www.linkedin.com/in/tania-lima-dev"
-       target="_blank">
-        <i class="fa-brands fa-linkedin"></i>
-    </a>
+            <article class="sobre-pessoa">
+                <img src="img/matheus.jpeg" alt="Matheus Inacio">
+                <h3>Matheus Inacio</h3>
+                <p>Líder técnico · Desenvolvedor Front-End</p>
+            </article>
 
-    <a href="https://github.com/DevTamy"
-       target="_blank">
-        <i class="fa-brands fa-github"></i>
-    </a>
-</div>
+            <article class="sobre-pessoa">
+                <img src="img/izabella.jpeg" alt="Izabella Matos">
+                <h3>Izabella Matos</h3>
+                <p>Desenvolvedora Front-End · JavaScript</p>
+            </article>
+
+            <article class="sobre-pessoa">
+                <img src="img/giovanna.jpeg" alt="Giovanna Oliveira">
+                <h3>Giovanna Oliveira</h3>
+                <p>Scrum Master · Desenvolvedora Front-End</p>
+            </article>
+
+            <article class="sobre-pessoa">
+                <img src="img/maria heloise.jpeg" alt="Maria Heloise">
+                <h3>Maria Heloise</h3>
+                <p>Desenvolvedora Front-End · UI/UX</p>
+            </article>
+
+            <article class="sobre-pessoa">
+                <img src="img/daniel.jpeg" alt="Daniel Fábio">
+                <h3>Daniel Fábio</h3>
+                <p>Desenvolvedor Front-End · JavaScript</p>
+            </article>
+
+            <article class="sobre-pessoa sobre-pessoa-vivi">
+                <img src="img/Vivi.png" alt="Ilustração da Vivi, inteligência artificial do VivaSP">
+                <h3>Vivi</h3>
+                <p>IA do VivaSP · A.V.E.</p>
+            </article>
         </div>
-        
-        <div class="dev">
-         <img src="img/matheus.jpeg" alt="Dev Matheus Inacio">
-            <h3>Matheus Inacio</h3>
-            <p>Líder tecníco e</p>
-            <p>Desenvolvedor Front-End</p>
+    </section>
 
-          <div class="social-icons">
-    <a href=" https://www.linkedin.com/in/matheus-inacio-27aa3b282/"
-       target="_blank">
-        <i class="fa-brands fa-linkedin"></i>
-    </a>
-
-    <a href="https://github.com/MatheusFumani"
-       target="_blank">
-        <i class="fa-brands fa-github"></i>
-    </a>
-</div>
+    <section class="sobre-cta" aria-labelledby="sobre-cta-titulo">
+        <div>
+            <p class="sobre-eyebrow">SUA PRÓXIMA DESCOBERTA</p>
+            <h2 id="sobre-cta-titulo">Que tal explorar São Paulo?</h2>
+            <p>Encontre passeios e experiências para viver a cidade de um jeito novo.</p>
         </div>
-        
-        <div class="dev">
-            <img src="/img/izabella.jpeg" alt="Dev Izabella Matos">
-            <h3>Izabella Matos</h3>
-            
-            <p>Desenvolvedora Front-End e</p>
-            <p>Java Script</p>
-
-           <div class="social-icons">
-    <a href="https://www.linkedin.com/in/izabella-souza-matos/"
-       target="_blank">
-        <i class="fa-brands fa-linkedin"></i>
-    </a>
-
-    <a href="https://github.com/izabellasouzadev67"
-       target="_blank">
-        <i class="fa-brands fa-github"></i>
-    </a>
-</div>
-            
-        </div>
-
-        <div class="dev">
-        <img src="img/giovanna.jpeg" alt="Dev Giovanna Oliveira">
-            <h3>Giovanna Oliveira</h3>
-            
-            <p>Scrum Master e</p>
-            <p>Desenvolvedora Front-End</p>
-
-           <div class="social-icons">
-    <a href=" www.linkedin.com/in/giovanna-de-souza-oliveira-92ba053a7"
-       target="_blank">
-        <i class="fa-brands fa-linkedin"></i>
-    </a>
-
-    <a href="https://github.com/giovannagso6"
-       target="_blank">
-        <i class="fa-brands fa-github"></i>
-    </a>
-</div>
-        </div>
-
-        <div class="dev">
-        <img src="img/maria heloise.jpeg" alt="Dev Maria Heloise">
-            <h3>Maria Heloise</h3>
-            
-            <p>Desenvolvedora Front-End</p>
-            <p>UI/UX</p>
-
-           <div class="social-icons">
-    <a href="https://www.linkedin.com/in/maria-heloise-dos-anjos-silva-75832539a/"
-       target="_blank">
-        <i class="fa-brands fa-linkedin"></i>
-    </a>
-
-    <a href="https://github.com/Heloisemariah"
-       target="_blank">
-        <i class="fa-brands fa-github"></i>
-    </a>
-</div>
-        </div>
-
-        <div class="dev">
-        <img src="/img/daniel.jpeg" alt="Dev Daniel Fábio">
-            <h3>Daniel Fábio</h3>
-            
-            <p>Desenvolvedor Front-End e </p>
-            <p>Java Script</p>
-
-           <div class="social-icons">
-    <a href="https://www.linkedin.com/in/daniel-silva-129860340?utm_source=share_via&utm_content=profile&utm_medium=member_android"
-       target="_blank">
-        <i class="fa-brands fa-linkedin"></i>
-    </a>
-
-    <a href="https://github.com/ArtemisDZ"
-       target="_blank">
-        <i class="fa-brands fa-github"></i>
-    </a>
-</div>
-        </div>
- 
-</section>
+        <a class="sobre-botao sobre-botao-destaque" href="eventos.html">
+            Ver eventos <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+    </section>
+</main>
 
     
 <div class="chamada-footer">
@@ -263,7 +206,9 @@ queremos mostrar que São Paulo tem sempre algo novo para descobrir!</p>
     <div class="footer-logo">
 
         <div class="vivaspfooter">
-        <h2>VIVA SP</h2>
+        <a href="index.html" aria-label="Voltar para a página inicial">
+            <img src="img/nome.png" alt="VivaSP - Uma cidade feita para você!">
+        </a>
         <p>Vivendo com a viagem certa</p></div>
 
         <div class="redes-sociais-footer">
@@ -309,7 +254,7 @@ queremos mostrar que São Paulo tem sempre algo novo para descobrir!</p>
         <h3>Esteja por dentro das <strong>novidades!</strong></h3>
 
         <form>
-            <input type="email" id="email" placeholder="Seu E-mail" required>
+            <input type="email" id="footer-email" aria-label="Seu e-mail" placeholder="Seu E-mail" required>
             <button type="submit">Me inscrever</button>
         </form>
 
@@ -318,10 +263,8 @@ queremos mostrar que São Paulo tem sempre algo novo para descobrir!</p>
 
 </footer>
 
-    
-    <!-- Botão do modo noturno -->
-    <button type="button" id="btn-tema" class="btn-tema" aria-label="Ativar modo noturno">
-        <i class="fa-solid fa-moon"></i>
+    <button type="button" id="btn-topo" class="btn-topo" aria-label="Voltar ao topo">
+        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
     </button>
 
     <script src="js/script.js"></script>

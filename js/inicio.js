@@ -1,20 +1,6 @@
 const semAnimacao = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const rolagem = semAnimacao ? "auto" : "smooth";
 
-// Botão de voltar ao topo
-const btnTopo = document.getElementById("btn-topo");
-
-function mostrarBotaoTopo() {
-  btnTopo.classList.toggle("visivel", window.scrollY > 500);
-}
-
-window.addEventListener("scroll", mostrarBotaoTopo, { passive: true });
-mostrarBotaoTopo();
-
-btnTopo.addEventListener("click", () => {
-  window.scrollTo({ top: 0, behavior: rolagem });
-});
-
 // Fotos do banner
 const fotosBanner = [
   "img/carrossel/masp.webp",
@@ -27,7 +13,6 @@ const fotosBanner = [
 const TEMPO_BANNER = 6000;
 
 const areaFotos = document.getElementById("banner-fotos");
-const btnPausaBanner = document.getElementById("banner-pausa");
 let fotoAtual = 0;
 let bannerPausado = semAnimacao;
 
@@ -57,17 +42,6 @@ function trocarFoto() {
   img.src = fotosBanner[proxima];
 }
 
-function atualizarPausaBanner() {
-  btnPausaBanner.innerHTML = `<i class="fa-solid ${bannerPausado ? "fa-play" : "fa-pause"}" aria-hidden="true"></i>`;
-  btnPausaBanner.setAttribute("aria-label", bannerPausado ? "Iniciar fotos do banner" : "Pausar fotos do banner");
-}
-
-btnPausaBanner.addEventListener("click", () => {
-  bannerPausado = !bannerPausado;
-  atualizarPausaBanner();
-});
-
-atualizarPausaBanner();
 setInterval(trocarFoto, TEMPO_BANNER);
 
 // Carrossel
@@ -75,7 +49,6 @@ const carrossel = document.getElementById("carrossel");
 const trilho = document.getElementById("carrossel-trilho");
 const slides = [...trilho.children];
 const areaBolinhas = document.getElementById("carrossel-bolinhas");
-const btnPausa = document.getElementById("carrossel-pausa");
 const TEMPO = 5000;
 
 let atual = 0;
@@ -121,9 +94,6 @@ function atualizarCentro() {
 
 trilho.addEventListener("scroll", atualizarCentro, { passive: true });
 
-document.getElementById("carrossel-anterior").addEventListener("click", () => irPara(atual - 1));
-document.getElementById("carrossel-proximo").addEventListener("click", () => irPara(atual + 1));
-
 trilho.addEventListener("keydown", (e) => {
   if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
     e.preventDefault();
@@ -140,21 +110,10 @@ function reiniciar() {
   }, TEMPO);
 }
 
-function atualizarPausa() {
-  btnPausa.innerHTML = `<i class="fa-solid ${pausado ? "fa-play" : "fa-pause"}" aria-hidden="true"></i>`;
-  btnPausa.setAttribute("aria-label", pausado ? "Iniciar carrossel" : "Pausar carrossel");
-}
-
-btnPausa.addEventListener("click", () => {
-  pausado = !pausado;
-  atualizarPausa();
-});
-
 carrossel.addEventListener("mouseenter", () => (parado = true));
 carrossel.addEventListener("mouseleave", () => (parado = carrossel.matches(":focus-within")));
 carrossel.addEventListener("focusin", () => (parado = true));
 carrossel.addEventListener("focusout", () => (parado = carrossel.matches(":hover")));
 
 marcar(0);
-atualizarPausa();
 reiniciar();
