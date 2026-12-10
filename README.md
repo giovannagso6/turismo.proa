@@ -35,4 +35,4 @@ Fui desenvolvida para ajudar turistas de todo o estado e do mundo a explorarem a
 ## 🚀 Como acessar / rodar o projeto
 1. Clone este repositório:
    ```bash
-   git clone [https://github.com/SEU-USUARIO/SEU-REPOSITORIO.git](https://github.com/SEU-USUARIO/SEU-REPOSITORIO.git)
+   git clone [[https://github.com/SEU-USUARIO/SEU-REPOSITORIO.git](https://github.com/SEU-USUARIO/SEU-REPOSITORIO.git)](https://giovannagso6.github.io/turismo.proa/)
