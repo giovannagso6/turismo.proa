@@ -2553,3 +2553,182 @@ nav ul{
 .pagina-mapa .chamada-footer {
     margin-top: auto;
 }
+
+/* Menu mais fino (vale para todas as páginas) */
+html body .header.header .header-container {
+    min-height: 62px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+}
+
+html body .header.header .logo img {
+    width: 205px;
+    max-width: none;
+    margin: -14px 0 -24px -8px;
+}
+
+@media (max-width: 560px) {
+    html body .header.header .logo img {
+        width: 175px;
+        margin: -12px 0 -20px -6px;
+    }
+}
+
+html body .header.header .nav-item a {
+    padding: 7px 12px;
+}
+
+html body .header.header .btn-tema,
+html body .header.header .header-account,
+html body .header.header .menu-toggle {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+}
+
+/* Foto do usuário logado (passarinho) */
+html body .header.header .header-account.logado {
+    overflow: hidden;
+    border: 2px solid var(--amarelo);
+    background: var(--branco);
+}
+
+.header .header-account.logado img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 55% 25%;
+    transform: scale(1.35);
+}
+
+/* Menu da conta (Login / Logout) */
+.header-acoes {
+    position: relative;
+}
+
+.conta-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    z-index: 950;
+    min-width: 190px;
+    padding: 8px;
+    border-radius: 14px;
+    background: var(--branco);
+    box-shadow: 0 14px 34px rgba(21, 21, 21, 0.22);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px) scale(0.97);
+    transform-origin: top right;
+    transition: opacity .2s ease, transform .25s cubic-bezier(.2, .8, .2, 1), visibility .2s;
+}
+
+.conta-menu.aberto {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+
+html.dark .conta-menu {
+    background: #26252e;
+}
+
+.conta-nome {
+    margin: 4px 10px 8px;
+    color: var(--cinza);
+    font-family: 'Poppins', system-ui, sans-serif;
+    font-size: 13px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+html.dark .conta-nome {
+    color: #b9b8c4;
+}
+
+.conta-opcao {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--azul);
+    font: 600 15px 'Poppins', system-ui, sans-serif;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color .2s, color .2s;
+}
+
+.conta-opcao:hover,
+.conta-opcao:focus-visible {
+    background: var(--rosa);
+    color: var(--branco);
+    outline: none;
+}
+
+html.dark .conta-opcao {
+    color: var(--branco);
+}
+
+/* Animação de troca de página */
+@view-transition {
+    navigation: auto;
+}
+
+.header {
+    view-transition-name: menu;
+}
+
+::view-transition-group(root) {
+    animation-duration: .5s;
+}
+
+::view-transition-old(root) {
+    animation: pagina-sai .28s cubic-bezier(.4, 0, 1, 1) both;
+}
+
+::view-transition-new(root) {
+    animation: pagina-entra .5s cubic-bezier(.2, .8, .2, 1) .08s both;
+}
+
+@keyframes pagina-sai {
+    to {
+        opacity: 0;
+        transform: translateY(-12px) scale(.985);
+        filter: blur(3px);
+    }
+}
+
+@keyframes pagina-entra {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(.985);
+        filter: blur(4px);
+    }
+}
+
+/* Navegadores sem essa animação: a página só aparece suavemente */
+@supports not (view-transition-name: none) {
+    body {
+        animation: pagina-entra .5s cubic-bezier(.2, .8, .2, 1) both;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    @view-transition {
+        navigation: none;
+    }
+
+    body {
+        animation: none !important;
+    }
+
+    .conta-menu {
+        transition: none;
+    }
+}

@@ -101,6 +101,60 @@ trilho.addEventListener("keydown", (e) => {
   }
 });
 
+// Arrastar o carrossel com o mouse
+let arrastando = false;
+let moveu = false;
+let inicioX = 0;
+let inicioScroll = 0;
+let slideInicial = 0;
+let tempoSnap;
+
+trilho.addEventListener("pointerdown", (e) => {
+  if (e.pointerType !== "mouse" || e.button !== 0) return;
+  arrastando = true;
+  moveu = false;
+  inicioX = e.clientX;
+  inicioScroll = trilho.scrollLeft;
+  slideInicial = atual;
+  clearTimeout(tempoSnap);
+  trilho.classList.add("arrastando", "sem-snap");
+  trilho.setPointerCapture(e.pointerId);
+});
+
+trilho.addEventListener("pointermove", (e) => {
+  if (!arrastando) return;
+  const dx = e.clientX - inicioX;
+  if (Math.abs(dx) > 5) moveu = true;
+  trilho.scrollLeft = inicioScroll - dx;
+});
+
+function soltar(e) {
+  if (!arrastando) return;
+  arrastando = false;
+  trilho.classList.remove("arrastando");
+  const dx = e.clientX - inicioX;
+  // Um puxão curto já passa para a próxima foto
+  let alvo = atual;
+  if (alvo === slideInicial && Math.abs(dx) > 60) alvo += dx < 0 ? 1 : -1;
+  alvo = Math.max(0, Math.min(slides.length - 1, alvo));
+  irPara(alvo);
+  tempoSnap = setTimeout(() => trilho.classList.remove("sem-snap"), 600);
+}
+
+trilho.addEventListener("pointerup", soltar);
+trilho.addEventListener("pointercancel", soltar);
+
+// Depois de arrastar, não conta como clique
+trilho.addEventListener("click", (e) => {
+  if (moveu) {
+    e.preventDefault();
+    e.stopPropagation();
+    moveu = false;
+  }
+}, true);
+
+trilho.addEventListener("dragstart", (e) => e.preventDefault());
+
 let relogio;
 
 function reiniciar() {
@@ -135,45 +189,53 @@ reiniciar();
         valor: "Gratuito",
         periodo: "",
         itens: [
-          "Texto Legal...",
-         
+          "Mapa interativo dos passeios",
+          "Rotas gratuitas e acessíveis",
+          "Agenda de eventos da cidade",
+          "Até 5 lugares favoritos salvos",
         ],
-        cta: "Escolher Plano",
+        cta: "Começar grátis",
       },
       {
-        nome: "Plano Básico",
+        nome: "Plano Explorador",
         descricao: "Para quem busca as ferramentas mais essenciais ou teste de serviço.",
         valor: "R$10,90",
         periodo: "/Mês",
         itens: [
-          "Texto Legal...",
-        
+          "Tudo do plano gratuito",
+          "Rotas ilimitadas, públicas ou privadas",
+          "Estimativa detalhada de custos",
+          "Filtros de acessibilidade motora e visual",
+          "Alertas de novos eventos",
         ],
         cta: "Escolher Plano",
       },
       {
-        nome: "Plano Básico",
+        nome: "Plano Viva+",
         descricao: "Para quem busca as ferramentas mais essenciais, teste de serviço e guias personalizados.",
         valor: "R$15,90",
         periodo: "/Mês",
         itens: [
-          "Texto Legal...",
-          
+          "Tudo do plano de R$10,90",
+          "Guias e roteiros personalizados",
+          "Roteiros disponíveis offline",
+          "Descontos em parceiros",
+          "Suporte prioritário",
         ],
         cta: "Escolher Plano",
       },
     ],
     avulso: [
       {
-        nome: "Passeio Gratuito",
-        descricao: "Para quem deseja experimentar roteiros abertos e acessíveis pela cidade.",
-        valor: "Gratuito",
-        periodo: "",
+        nome: "Passeio Autoguiado",
+        descricao: "Para quem quer explorar no seu ritmo com um roteiro pronto.",
+        valor: "R$9,90",
+        periodo: "/Passeio",
         itens: [
+          "Roteiro pronto para seguir",
           "Mapa de acessibilidade",
           "Dicas de transporte",
           "Pontos históricos",
-          "Salve seus favoritos",
         ],
         cta: "Escolher Avulso",
       },

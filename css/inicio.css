@@ -236,6 +236,24 @@ html.dark .pagina-inicio .footer {
     display: none;
 }
 
+/* Arrastar com o mouse */
+.carrossel-trilho {
+    cursor: grab;
+}
+
+.carrossel-trilho.arrastando {
+    cursor: grabbing;
+    user-select: none;
+}
+
+.carrossel-trilho.sem-snap {
+    scroll-snap-type: none;
+}
+
+.carrossel-trilho img {
+    -webkit-user-drag: none;
+}
+
 .slide {
     flex: 0 0 var(--largura);
     scroll-snap-align: center;

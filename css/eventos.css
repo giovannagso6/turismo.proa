@@ -409,3 +409,90 @@ html.dark .pagina-eventos .eventos-total {
         transform: none;
     }
 }
+
+/* Informações do evento mais organizadas */
+.pagina-eventos .evento .evento-detalhes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 12px;
+    margin-bottom: 18px;
+    padding: 16px;
+    border: 1px solid rgba(42, 36, 111, 0.08);
+    border-radius: 14px;
+    background: #f6f5fb;
+}
+
+.pagina-eventos .evento .evento-detalhes p {
+    position: relative;
+    grid-column: 1 / -1;
+    padding: 0 0 0 42px;
+    border-radius: 0;
+    background: transparent;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    overflow-wrap: break-word;
+}
+
+/* Data e horário lado a lado */
+.pagina-eventos .evento .evento-detalhes p:nth-child(-n+2) {
+    grid-column: auto;
+}
+
+/* Ícone de cada informação */
+.pagina-eventos .evento .evento-detalhes p::before {
+    position: absolute;
+    top: 1px;
+    left: 0;
+    display: grid;
+    width: 30px;
+    height: 30px;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(194, 79, 126, 0.12);
+    color: var(--rosa);
+    font-family: "Font Awesome 6 Free";
+    font-size: 0.8rem;
+    font-weight: 900;
+}
+
+.pagina-eventos .evento .evento-detalhes p:nth-child(1)::before { content: "\f133"; }
+.pagina-eventos .evento .evento-detalhes p:nth-child(2)::before { content: "\f017"; }
+.pagina-eventos .evento .evento-detalhes p:nth-child(3)::before { content: "\f145"; }
+.pagina-eventos .evento .evento-detalhes p:nth-child(4)::before { content: "\f3c5"; }
+.pagina-eventos .evento .evento-detalhes p:nth-child(5)::before { content: "\f279"; }
+
+.pagina-eventos .evento .evento-detalhes strong {
+    margin-bottom: 1px;
+    color: var(--azul);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+}
+
+/* Modo noturno */
+html.dark .pagina-eventos .evento .evento-detalhes {
+    border-color: rgba(252, 254, 254, 0.08);
+    background: #2c2b33;
+}
+
+html.dark .pagina-eventos .evento .evento-detalhes p {
+    background: transparent;
+    color: rgba(252, 254, 254, 0.92);
+}
+
+html.dark .pagina-eventos .evento .evento-detalhes p::before {
+    background: rgba(243, 186, 116, 0.14);
+    color: var(--amarelo);
+}
+
+html.dark .pagina-eventos .evento .evento-detalhes strong {
+    color: var(--amarelo);
+}
+
+@media (max-width: 420px) {
+    .pagina-eventos .evento .evento-detalhes {
+        padding: 14px;
+    }
+
+    .pagina-eventos .evento .evento-detalhes p:nth-child(-n+2) {
+        grid-column: 1 / -1;
+    }
+}

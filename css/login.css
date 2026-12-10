@@ -1,3 +1,4 @@
+/* Página de login */
 .pagina-login {
     display: flex;
     min-height: 100vh;
@@ -6,126 +7,309 @@
     color: var(--texto);
 }
 
+.pagina-login .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* Topo do login: seta de voltar e modo noturno */
+.pagina-login .login-topo {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px clamp(20px, 3vw, 36px);
+    pointer-events: none;
+}
+
+.pagina-login .btn-voltar,
+.pagina-login .login-topo .btn-tema {
+    position: static;
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border: 1px solid rgba(42, 36, 111, 0.15);
+    border-radius: 50%;
+    background: var(--branco);
+    color: var(--azul);
+    font-size: 18px;
+    text-decoration: none;
+    box-shadow: 0 6px 16px rgba(21, 21, 21, 0.18);
+    cursor: pointer;
+    pointer-events: auto;
+    transition: background-color .2s, color .2s, transform .2s;
+}
+
+.pagina-login .btn-voltar:hover {
+    background: var(--rosa);
+    color: var(--branco);
+    transform: translateX(-3px);
+}
+
+.pagina-login .login-topo .btn-tema:hover {
+    background: var(--rosa);
+    color: var(--branco);
+    transform: none;
+}
+
+html.dark .pagina-login .btn-voltar,
+html.dark .pagina-login .login-topo .btn-tema {
+    border-color: rgba(252, 254, 254, 0.2);
+    background: #26252e;
+    color: var(--amarelo);
+}
+
+.pagina-login .btn-voltar:focus-visible,
+.pagina-login .login-topo .btn-tema:focus-visible {
+    outline: 3px solid var(--amarelo);
+    outline-offset: 3px;
+}
+
+/* Tela dividida: fotos à esquerda, formulário à direita */
 .pagina-login .auth-wrapper {
     display: grid;
     width: 100%;
-    max-width: 1280px;
-    flex: 1;
-    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-    align-items: stretch;
-    gap: clamp(32px, 5vw, 72px);
-    margin: 0 auto;
-    padding: clamp(32px, 5vw, 64px);
+    min-height: 100vh;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    margin: 0;
+    padding: 0;
 }
 
+/* Fotos que se alternam */
 .pagina-login .auth-banner {
     position: relative;
     display: flex;
-    min-height: 560px;
     align-items: flex-end;
     overflow: hidden;
-    border-radius: 28px;
-    background: url("../img/muralbecodobatman.webp") center / cover no-repeat;
+    background: var(--azul);
     color: var(--branco);
     isolation: isolate;
+}
+
+.pagina-login .auth-fotos,
+.pagina-login .auth-foto {
+    position: absolute;
+    inset: 0;
+}
+
+.pagina-login .auth-fotos {
+    z-index: -2;
+}
+
+.pagina-login .auth-foto {
+    background-position: center;
+    background-size: cover;
+    opacity: 0;
+    transform: scale(1.08);
+    transition: opacity 1.2s ease, transform 7s linear;
+}
+
+.pagina-login .auth-foto.visivel {
+    opacity: 1;
+    transform: scale(1);
 }
 
 .pagina-login .auth-banner-overlay {
     position: absolute;
     z-index: -1;
     inset: 0;
-    background: linear-gradient(180deg, rgba(20, 18, 54, 0.08) 12%, rgba(20, 18, 54, 0.9) 100%);
+    background: linear-gradient(180deg, rgba(42, 36, 111, 0.05) 40%, rgba(42, 36, 111, 0.88) 100%);
 }
 
+/* Texto que se alterna */
 .pagina-login .auth-banner-content {
     max-width: 560px;
-    padding: clamp(28px, 5vw, 52px);
+    padding: clamp(28px, 4vw, 56px);
+    padding-bottom: clamp(56px, 6vw, 80px);
+    transition: opacity .45s ease, transform .45s ease;
+}
+
+.pagina-login .auth-banner-content.trocando {
+    opacity: 0;
+    transform: translateY(14px);
 }
 
 .pagina-login .auth-eyebrow {
-    margin: 0 0 10px;
-    color: var(--rosa);
-    font-size: 0.78rem;
+    margin: 0 0 8px;
+    color: var(--amarelo);
+    font-size: 0.8rem;
     font-weight: 700;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
 }
 
-.pagina-login .auth-banner .auth-eyebrow {
-    color: var(--amarelo);
-}
-
 .pagina-login .auth-banner h1 {
-    margin: 0 0 14px;
-    font-size: clamp(2rem, 3.8vw, 3.2rem);
-    line-height: 1.12;
+    margin: 0 0 10px;
+    font-size: clamp(1.7rem, 2.8vw, 2.5rem);
+    line-height: 1.15;
     text-wrap: balance;
 }
 
 .pagina-login .auth-banner-content > p:last-child {
-    max-width: 42ch;
+    max-width: 44ch;
     margin: 0;
-    color: rgba(252, 254, 254, 0.88);
-    line-height: 1.7;
+    color: rgba(252, 254, 254, 0.9);
+    line-height: 1.6;
 }
 
+/* Bolinhas das fotos */
+.pagina-login .auth-pontos {
+    position: absolute;
+    left: clamp(28px, 4vw, 56px);
+    bottom: clamp(24px, 3vw, 36px);
+    display: flex;
+    gap: 8px;
+}
+
+.pagina-login .auth-pontos span {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(252, 254, 254, 0.45);
+    transition: width .4s ease, background-color .4s ease;
+}
+
+.pagina-login .auth-pontos span.ativo {
+    width: 26px;
+    background: var(--amarelo);
+}
+
+/* Lado do formulário */
 .pagina-login .auth-content {
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 96px clamp(20px, 5vw, 72px) 56px;
+    background: #FFFFFF;
+}
+
+html.dark .pagina-login .auth-content {
+    background: #1c1b22;
 }
 
 .pagina-login .auth-container {
-    width: min(100%, 520px);
-    padding: clamp(24px, 4vw, 44px);
-    border: 1px solid rgba(42, 36, 111, 0.1);
-    border-radius: 24px;
-    background: var(--fundo-card);
-    box-shadow: 0 18px 50px rgba(42, 36, 111, 0.1);
+    width: min(100%, 400px);
+    text-align: center;
 }
 
-.pagina-login .auth-container h2 {
+/* Logo do formulário */
+.pagina-login .auth-logo {
     margin: 0;
-    color: var(--azul);
-    font-size: clamp(1.6rem, 2.5vw, 2rem);
-    line-height: 1.2;
+    font-family: 'Limelight', serif;
+    font-size: clamp(3rem, 4.6vw, 3.8rem);
+    letter-spacing: 0.02em;
+    line-height: 1;
+    transition: font-size .5s cubic-bezier(.2, .8, .2, 1);
+}
+
+.pagina-login .auth-logo span {
+    font-size: inherit;
+}
+
+.pagina-login .auth-logo-viva {
+    color: var(--preto);
+}
+
+html.dark .pagina-login .auth-logo-viva {
+    color: var(--branco);
+}
+
+.pagina-login .auth-logo-sp {
+    background: linear-gradient(90deg, var(--azul), var(--rosa) 55%, var(--amarelo));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+html.dark .pagina-login .auth-logo-sp {
+    background-image: linear-gradient(90deg, #8a7fe0, var(--rosa) 55%, var(--amarelo));
+}
+
+/* Animação da logo ao trocar de aba: sobe e abre */
+.pagina-login .auth-logo.animar {
+    animation: logo-abre .6s cubic-bezier(.2, .8, .2, 1);
+}
+
+@keyframes logo-abre {
+    from {
+        opacity: .3;
+        transform: translateY(18px);
+        letter-spacing: -0.08em;
+    }
+}
+
+.pagina-login .modo-cadastro .auth-logo {
+    font-size: clamp(2.4rem, 3.6vw, 3rem);
 }
 
 .pagina-login .auth-intro {
-    margin: 10px 0 24px;
-    color: var(--cinza);
+    max-height: 80px;
+    margin: 12px 0 28px;
+    overflow: hidden;
+    color: #5f5f5f;
+    font-size: 0.95rem;
     line-height: 1.6;
+    transition: max-height .5s ease, opacity .35s ease, margin .5s ease;
 }
 
+.pagina-login .modo-cadastro .auth-intro {
+    max-height: 0;
+    margin: 6px 0 20px;
+    opacity: 0;
+}
+
+html.dark .pagina-login .auth-intro {
+    color: #b9b8c4;
+}
+
+/* Abas Entrar / Cadastrar */
 .pagina-login .auth-tabs {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px;
-    margin-bottom: 24px;
-    padding: 5px;
-    border-radius: 14px;
-    background: var(--fundo-secundario);
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    margin-bottom: 26px;
 }
 
 .pagina-login .tab-btn {
-    min-height: 44px;
-    padding: 10px 14px;
+    padding: 6px 2px;
     border: 0;
-    border-radius: 10px;
+    border-bottom: 2px solid transparent;
     background: transparent;
-    color: var(--texto);
+    color: #6b6b6b;
     font: inherit;
+    font-size: 1.05rem;
     font-weight: 600;
     cursor: pointer;
-    transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
+    transition: color .2s, border-color .3s;
+}
+
+.pagina-login .tab-btn:hover {
+    color: var(--rosa);
 }
 
 .pagina-login .tab-btn.active {
-    background: var(--azul);
-    color: var(--branco);
-    box-shadow: 0 4px 12px rgba(42, 36, 111, 0.2);
+    border-bottom-color: var(--rosa);
+    color: var(--preto);
 }
 
+html.dark .pagina-login .tab-btn {
+    color: #a9a8b5;
+}
+
+html.dark .pagina-login .tab-btn.active {
+    color: var(--branco);
+}
+
+/* Formulários */
 .pagina-login .auth-form {
     display: none;
     width: 100%;
@@ -140,81 +324,140 @@
 
 .pagina-login .auth-form.active {
     display: grid;
-    gap: 18px;
+    gap: 20px;
+}
+
+/* Campos abrindo um por um */
+.pagina-login .auth-form.active > * {
+    animation: campo-abre .5s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.pagina-login .auth-form.active > :nth-child(2) { animation-delay: .05s; }
+.pagina-login .auth-form.active > :nth-child(3) { animation-delay: .1s; }
+.pagina-login .auth-form.active > :nth-child(4) { animation-delay: .15s; }
+.pagina-login .auth-form.active > :nth-child(5) { animation-delay: .2s; }
+.pagina-login .auth-form.active > :nth-child(6) { animation-delay: .25s; }
+.pagina-login .auth-form.active > :nth-child(7) { animation-delay: .3s; }
+
+@keyframes campo-abre {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
 }
 
 .pagina-login .input-group label {
     display: block;
-    margin-bottom: 8px;
-    color: var(--texto);
-    font-size: 0.9rem;
+    margin-bottom: 4px;
+    color: #3a3a3a;
+    font-size: 0.85rem;
     font-weight: 600;
 }
 
+html.dark .pagina-login .input-group label {
+    color: #dcdbe4;
+}
+
+/* Campos com linha embaixo */
 .pagina-login .input-group input {
     width: 100%;
-    min-height: 48px;
-    padding: 12px 14px;
-    border: 1px solid rgba(42, 36, 111, 0.2);
-    border-radius: 12px;
+    min-height: 42px;
+    padding: 8px 2px;
+    border: 0;
+    border-bottom: 1.5px solid #b5b5b5;
+    border-radius: 0;
     outline: none;
-    background: var(--fundo);
+    background: transparent;
     color: var(--texto);
     font: inherit;
-    transition: border-color 0.2s, box-shadow 0.2s;
+    transition: border-color .2s;
+}
+
+.pagina-login .input-group input::placeholder {
+    color: #8a8a8a;
+}
+
+html.dark .pagina-login .input-group input {
+    border-bottom-color: #5c5b66;
+}
+
+html.dark .pagina-login .input-group input::placeholder {
+    color: #8f8e9a;
 }
 
 .pagina-login .input-group input:focus {
-    border-color: var(--rosa);
-    box-shadow: 0 0 0 3px rgba(194, 79, 126, 0.16);
+    border-bottom-color: var(--rosa);
 }
 
+html.dark .pagina-login .input-group input[type="date"] {
+    color-scheme: dark;
+}
+
+/* Olhinho da senha */
 .pagina-login .password-wrapper {
     position: relative;
 }
 
 .pagina-login .password-wrapper input {
-    padding-right: 52px;
+    padding-right: 44px;
 }
 
 .pagina-login .toggle-eye {
     position: absolute;
     top: 50%;
-    right: 8px;
+    right: 0;
     display: grid;
     width: 38px;
     height: 38px;
     place-items: center;
     transform: translateY(-50%);
     border: 0;
-    border-radius: 10px;
+    border-radius: 50%;
     background: transparent;
-    color: var(--azul);
-    font-size: 1.2rem;
+    color: var(--rosa);
+    font-size: 1.05rem;
     cursor: pointer;
 }
 
 .pagina-login .toggle-eye:hover {
-    background: rgba(42, 36, 111, 0.08);
+    background: rgba(194, 79, 126, 0.12);
 }
 
+html.dark .pagina-login .toggle-eye {
+    color: #e0779f;
+}
+
+/* Botão com degradê */
 .pagina-login .btn-submit {
     min-height: 48px;
-    margin-top: 4px;
+    margin-top: 6px;
     padding: 12px 18px;
     border: 0;
-    border-radius: 12px;
-    background: var(--azul);
+    border-radius: 8px;
+    background: linear-gradient(90deg, var(--azul), var(--rosa));
     color: var(--branco);
     font: inherit;
     font-weight: 600;
     cursor: pointer;
-    transition: background-color 0.2s, transform 0.2s;
+    transition: filter .2s, transform .2s;
 }
 
 .pagina-login .btn-submit:hover {
     transform: translateY(-1px);
-    background: var(--rosa);
+    filter: brightness(1.1);
+}
+
+/* Aviso de erro */
+.pagina-login .auth-aviso {
+    min-height: 1.2em;
+    margin: -8px 0 0;
+    color: #b00020;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+html.dark .pagina-login .auth-aviso {
+    color: #ff8fa3;
 }
 
 .pagina-login .auth-form :focus-visible,
@@ -223,48 +466,33 @@
     outline-offset: 3px;
 }
 
+/* Responsividade */
 @media (max-width: 900px) {
     .pagina-login .auth-wrapper {
-        max-width: 760px;
         grid-template-columns: minmax(0, 1fr);
-        gap: 28px;
+        min-height: 0;
     }
 
     .pagina-login .auth-banner {
-        min-height: 300px;
+        min-height: 340px;
     }
 
-    .pagina-login .auth-banner-content {
-        padding: 32px;
+    .pagina-login .auth-content {
+        padding: 40px 20px 48px;
     }
 }
 
 @media (max-width: 560px) {
-    .pagina-login .auth-wrapper {
-        gap: 20px;
-        padding: 24px 18px 36px;
-    }
-
     .pagina-login .auth-banner {
-        min-height: 230px;
-        border-radius: 20px;
-    }
-
-    .pagina-login .auth-banner-content {
-        padding: 24px;
+        min-height: 300px;
     }
 
     .pagina-login .auth-banner h1 {
-        font-size: 1.8rem;
+        font-size: 1.5rem;
     }
 
-    .pagina-login .auth-container {
-        padding: 24px 20px;
-        border-radius: 20px;
-    }
-
-    .pagina-login .auth-form.active {
-        gap: 16px;
+    .pagina-login .auth-banner-content > p:last-child {
+        display: none;
     }
 }
 
@@ -274,5 +502,6 @@
     .pagina-login *::after {
         scroll-behavior: auto !important;
         transition-duration: 0.01ms !important;
+        animation: none !important;
     }
 }

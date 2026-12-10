@@ -6,65 +6,49 @@
     <title>VivaSP | Login</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Limelight&family=Poppins:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/login.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 <body class="pagina-login">
-    <header class="header">
-        <div class="header-container">
-            <a href="index.html" class="logo" aria-label="VivaSP Página Inicial">
-                <img src="img/nome.png" alt="">
-            </a>
-
-            <nav class="nav-menu" id="menu" aria-label="Navegação principal">
-                <ul class="nav-list">
-                    <li class="nav-item"><a href="login.html" aria-current="page">Login</a></li>
-                    <li class="nav-item"><a href="index.html">Início</a></li>
-                    <li class="nav-item"><a href="sobre.html">Sobre</a></li>
-                    <li class="nav-item"><a href="eventos.html">Eventos</a></li>
-                    <li class="nav-item"><a href="rotas.html">Rotas</a></li>
-                    <li class="nav-item"><a href="mapa.html">Mapa</a></li>
-                    <li class="nav-item"><a href="contatos.html">Contatos</a></li>
-                </ul>
-            </nav>
-
-            <div class="header-acoes">
-                <button type="button" id="btn-tema" class="btn-tema" aria-label="Ativar modo noturno">
-                    <i class="fa-solid fa-moon" aria-hidden="true"></i>
-                </button>
-                <a class="header-account" href="login.html" aria-label="Acessar ou criar uma conta"
-                   title="Acessar ou criar uma conta">
-                    <i class="fa-solid fa-user" aria-hidden="true"></i>
-                </a>
-                <button type="button" class="menu-toggle" id="menu-toggle"
-                        aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">☰</button>
-            </div>
-        </div>
-    </header>
+    <!-- Topo do login: voltar e modo noturno -->
+    <div class="login-topo">
+        <a href="index.html" class="btn-voltar" id="btn-voltar" aria-label="Voltar">
+            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+        </a>
+        <button type="button" id="btn-tema" class="btn-tema" aria-label="Ativar modo noturno">
+            <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
+    </div>
 
     <main class="auth-wrapper">
-        <section class="auth-banner" aria-labelledby="auth-banner-title">
+        <!-- Fotos e textos que se alternam -->
+        <section class="auth-banner" aria-labelledby="banner-titulo">
+            <div class="auth-fotos" id="auth-fotos" aria-hidden="true"></div>
             <div class="auth-banner-overlay"></div>
-            <div class="auth-banner-content">
-                <p class="auth-eyebrow">Viva São Paulo</p>
-                <h1 id="auth-banner-title">Descubra uma cidade que sempre surpreende.</h1>
-                <p>Entre para planejar seus passeios e encontrar novas experiências pela cidade.</p>
+            <div class="auth-banner-content" id="banner-texto">
+                <p class="auth-eyebrow" id="banner-lugar">MASP</p>
+                <h1 id="banner-titulo">Arte suspensa na Avenida Paulista.</h1>
+                <p id="banner-descricao">Um dos museus mais famosos do país, com o vão livre mais conhecido da cidade.</p>
             </div>
+            <div class="auth-pontos" id="auth-pontos" aria-hidden="true"></div>
         </section>
 
         <section class="auth-content" aria-labelledby="auth-title">
             <div class="auth-container">
-                <p class="auth-eyebrow">Bem-vindo ao VivaSP</p>
-                <h2 id="auth-title">Acesse ou crie sua conta</h2>
+                <!-- Logo do formulário -->
+                <p class="auth-logo" aria-hidden="true">
+                    <span class="auth-logo-viva">VIVA</span><span class="auth-logo-sp">SP</span>
+                </p>
+                <h2 id="auth-title" class="sr-only">Acesse ou crie sua conta</h2>
                 <p class="auth-intro">Guarde seus lugares favoritos e organize suas próximas descobertas.</p>
 
                 <div class="auth-tabs" role="tablist" aria-label="Acesso à conta">
                     <button type="button" id="tab-login" class="tab-btn active" role="tab"
                             aria-selected="true" aria-controls="form-login" data-tab="login">Entrar</button>
                     <button type="button" id="tab-cadastro" class="tab-btn" role="tab"
-                            aria-selected="false" aria-controls="form-cadastro" data-tab="cadastro">Criar conta</button>
+                            aria-selected="false" aria-controls="form-cadastro" data-tab="cadastro">Cadastrar</button>
                 </div>
 
                 <form id="form-login" class="auth-form active" role="tabpanel" aria-labelledby="tab-login">
@@ -79,11 +63,12 @@
                         <div class="password-wrapper">
                             <input type="password" id="password" name="password" placeholder="Sua senha"
                                    autocomplete="current-password" required>
-                            <button type="button" class="toggle-eye" aria-label="Mostrar senha">◉</button>
+                            <button type="button" class="toggle-eye" aria-label="Mostrar senha"><i class="fa-solid fa-eye" aria-hidden="true"></i></button>
                         </div>
                     </div>
 
                     <button type="submit" class="btn-submit">Entrar</button>
+                    <p class="auth-aviso" id="aviso-login" aria-live="polite"></p>
                 </form>
 
                 <form id="form-cadastro" class="auth-form" role="tabpanel" aria-labelledby="tab-cadastro">
@@ -109,7 +94,7 @@
                         <div class="password-wrapper">
                             <input type="password" id="cad-senha" name="new-password" placeholder="Crie uma senha"
                                    autocomplete="new-password" required>
-                            <button type="button" class="toggle-eye" aria-label="Mostrar senha">◉</button>
+                            <button type="button" class="toggle-eye" aria-label="Mostrar senha"><i class="fa-solid fa-eye" aria-hidden="true"></i></button>
                         </div>
                     </div>
 
@@ -118,11 +103,12 @@
                         <div class="password-wrapper">
                             <input type="password" id="cad-confirma" name="confirm-password" placeholder="Repita sua senha"
                                    autocomplete="new-password" required>
-                            <button type="button" class="toggle-eye" aria-label="Mostrar senha">◉</button>
+                            <button type="button" class="toggle-eye" aria-label="Mostrar senha"><i class="fa-solid fa-eye" aria-hidden="true"></i></button>
                         </div>
                     </div>
 
                     <button type="submit" class="btn-submit">Cadastrar</button>
+                    <p class="auth-aviso" id="aviso-cadastro" aria-live="polite"></p>
                 </form>
             </div>
         </section>
@@ -190,11 +176,29 @@
 
     <script src="js/script.js"></script>
     <script>
+        // Seta de voltar: volta para a página anterior do site
+        document.getElementById('btn-voltar').addEventListener('click', (e) => {
+            if (document.referrer.startsWith(location.origin) && history.length > 1) {
+                e.preventDefault();
+                history.back();
+            }
+        });
+
+        // Abas Entrar / Criar conta
         const tabs = document.querySelectorAll('.tab-btn');
         const forms = document.querySelectorAll('.auth-form');
 
+        const caixaLogin = document.querySelector('.auth-container');
+        const logo = document.querySelector('.auth-logo');
+
         tabs.forEach(tab => {
             tab.addEventListener('click', () => {
+                if (tab.classList.contains('active')) return;
+                // Logo sobe e o formulário abre
+                caixaLogin.classList.toggle('modo-cadastro', tab.dataset.tab === 'cadastro');
+                logo.classList.remove('animar');
+                void logo.offsetWidth;
+                logo.classList.add('animar');
                 tabs.forEach(button => {
                     const selected = button === tab;
                     button.classList.toggle('active', selected);
@@ -206,25 +210,102 @@
             });
         });
 
+        // Olhinho de mostrar/ocultar senha
         document.querySelectorAll('.toggle-eye').forEach(btn => {
             btn.addEventListener('click', () => {
                 const input = btn.previousElementSibling;
                 const mostrar = input.type === 'password';
                 input.type = mostrar ? 'text' : 'password';
+                btn.innerHTML = `<i class="fa-solid ${mostrar ? 'fa-eye-slash' : 'fa-eye'}" aria-hidden="true"></i>`;
                 btn.setAttribute('aria-label', mostrar ? 'Ocultar senha' : 'Mostrar senha');
             });
         });
 
-        document.getElementById("form-login").addEventListener("submit", (e) => {
-            e.preventDefault();
-            const login = document.getElementById("username").value;
-            const senha = document.getElementById("password").value;
+        // Fotos e textos do lado esquerdo
+        const lugares = [
+            { foto: 'masp', nome: 'MASP', titulo: 'Arte suspensa na Avenida Paulista.', texto: 'Um dos museus mais famosos do país, com o vão livre mais conhecido da cidade.' },
+            { foto: 'ibirapuera', nome: 'Parque Ibirapuera', titulo: 'O respiro verde de São Paulo.', texto: 'Natureza, lazer e cultura no mesmo lugar.' },
+            { foto: 'catedral-da-se', nome: 'Catedral da Sé', titulo: 'História no coração do centro.', texto: 'Um cartão-postal neogótico no marco zero da cidade.' },
+            { foto: 'beco-do-batman', nome: 'Beco do Batman', titulo: 'Uma galeria de arte a céu aberto.', texto: 'Grafites que mudam e surpreendem a cada visita.' },
+            { foto: 'mercado-municipal', nome: 'Mercado Municipal', titulo: 'Sabores que contam a história da cidade.', texto: 'Do sanduíche de mortadela às frutas do mundo todo.' },
+            { foto: 'jardim-botanico', nome: 'Jardim Botânico', titulo: 'Trilhas e flores perto de tudo.', texto: 'Um passeio tranquilo em meio à Mata Atlântica.' }
+        ];
+        const areaFotos = document.getElementById('auth-fotos');
+        const areaPontos = document.getElementById('auth-pontos');
+        const blocoTexto = document.getElementById('banner-texto');
+        const semMovimento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let lugarAtual = 0;
 
-            if (login === "admin" && senha === "123456") {
-                alert("Login realizado com sucesso!");
-                location.href = "index.html";
+        const camadas = lugares.map((lugar, i) => {
+            const div = document.createElement('div');
+            div.className = 'auth-foto' + (i === 0 ? ' visivel' : '');
+            div.style.backgroundImage = `url("img/carrossel/${lugar.foto}.webp")`;
+            areaFotos.appendChild(div);
+            return div;
+        });
+        const pontos = lugares.map((_, i) => {
+            const ponto = document.createElement('span');
+            if (i === 0) ponto.className = 'ativo';
+            areaPontos.appendChild(ponto);
+            return ponto;
+        });
+
+        function mostrarLugar(i) {
+            lugarAtual = i;
+            const lugar = lugares[i];
+            camadas.forEach((c, n) => c.classList.toggle('visivel', n === i));
+            pontos.forEach((p, n) => p.classList.toggle('ativo', n === i));
+            blocoTexto.classList.add('trocando');
+            setTimeout(() => {
+                document.getElementById('banner-lugar').textContent = lugar.nome;
+                document.getElementById('banner-titulo').textContent = lugar.titulo;
+                document.getElementById('banner-descricao').textContent = lugar.texto;
+                blocoTexto.classList.remove('trocando');
+            }, semMovimento ? 0 : 450);
+        }
+
+        setInterval(() => {
+            if (!document.hidden) mostrarLugar((lugarAtual + 1) % lugares.length);
+        }, 6000);
+
+        // Entra na conta e volta para o início
+        function entrar(nome) {
+            localStorage.setItem('usuarioVivaSP', nome);
+            location.href = 'index.html';
+        }
+
+        // Login
+        document.getElementById('form-login').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const login = document.getElementById('username').value.trim();
+            const senha = document.getElementById('password').value;
+            const conta = JSON.parse(localStorage.getItem('contaVivaSP') || 'null');
+
+            if (login === 'admin' && senha === '123456') {
+                entrar('admin');
+            } else if (conta && login.toLowerCase() === conta.email && senha === conta.senha) {
+                entrar(conta.nome);
             } else {
-                alert("Login ou senha incorretos!");
+                document.getElementById('aviso-login').textContent = 'Login ou senha incorretos.';
+            }
+        });
+
+        // Cadastro
+        document.getElementById('form-cadastro').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nome = document.getElementById('cad-nome').value.trim();
+            const email = document.getElementById('cad-email').value.trim().toLowerCase();
+            const senha = document.getElementById('cad-senha').value;
+            const confirma = document.getElementById('cad-confirma').value;
+            const aviso = document.getElementById('aviso-cadastro');
+
+            if (senha.length < 6) {
+                aviso.textContent = 'A senha precisa ter pelo menos 6 caracteres.';
+            } else if (senha !== confirma) {
+                aviso.textContent = 'As senhas não são iguais.';
+            } else {
+                localStorage.setItem('contaVivaSP', JSON.stringify({ nome, email, senha }));
+                entrar(nome);
             }
         });
     </script>
