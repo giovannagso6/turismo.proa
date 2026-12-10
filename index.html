@@ -248,6 +248,82 @@
             </div>
         </section>
 
+        <!-- Nossos Planos -->
+        <section class="planos" id="planos" aria-labelledby="planos-titulo">
+            <div class="planos-container">
+                <h2 class="planos-titulo" id="planos-titulo">Nossos Planos</h2>
+                <p class="planos-subtitulo">
+                    Nossos Pacotes de Turismo Acessíveis foram pensados para oferecer
+                    qualidade, conforto e bem-estar a preços justos.
+                </p>
+
+                <div class="planos-alternador" role="group" aria-label="Modalidade dos pacotes">
+                    <button type="button" class="plano-aba ativo" data-modalidade="planos" aria-pressed="true">Planos</button>
+                    <button type="button" class="plano-aba" data-modalidade="avulso" aria-pressed="false">Avulso</button>
+                </div>
+
+                <div class="planos-grade">
+                    <article class="plano-card">
+                        <div class="plano-card-topo"></div>
+                        <h3 class="plano-nome">Plano Básico</h3>
+                        <p class="plano-descricao">Para quem busca as ferramentas mais essenciais ou teste de serviço.</p>
+                        <p class="plano-preco">
+                            <span class="plano-valor">Gratuito</span>
+                            <span class="plano-periodo" hidden></span>
+                        </p>
+                        <p class="plano-inclusos-titulo">Serviços Inclusos:</p>
+                        <hr class="plano-divisor">
+                        <ul class="plano-lista">
+                            
+                            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Texto Legal</span></li>
+
+                        </ul>
+                        <button type="button" class="plano-botao" data-plano-nome="Plano Básico (Gratuito)">Escolher Plano</button>
+                    </article>
+
+                    <article class="plano-card plano-popular">
+                        <div class="plano-card-topo">
+                            <span class="plano-badge">Popular</span>
+                        </div>
+                        <h3 class="plano-nome">Plano Básico</h3>
+                        <p class="plano-descricao">Para quem busca as ferramentas mais essenciais ou teste de serviço.</p>
+                        <p class="plano-preco">
+                            <span class="plano-valor">R$10,90</span>
+                            <span class="plano-periodo">/Mês</span>
+                        </p>
+                        <p class="plano-inclusos-titulo">Serviços Inclusos:</p>
+                        <hr class="plano-divisor">
+                        <ul class="plano-lista">
+
+                            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Texto Legal</span></li>
+                            
+                        </ul>
+                        <button type="button" class="plano-botao" data-plano-nome="Plano Básico (R$10,90/Mês)">Escolher Plano</button>
+                    </article>
+
+                    <article class="plano-card">
+                        <div class="plano-card-topo"></div>
+                        <h3 class="plano-nome">Plano Básico</h3>
+                        <p class="plano-descricao">Para quem busca as ferramentas mais essenciais ou teste de serviço.</p>
+                        <p class="plano-preco">
+                            <span class="plano-valor">R$15,90</span>
+                            <span class="plano-periodo">/Mês</span>
+                        </p>
+                        <p class="plano-inclusos-titulo">Serviços Inclusos:</p>
+                        <hr class="plano-divisor">
+                        <ul class="plano-lista">
+
+                            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Texto Legal</span></li>
+
+                        </ul>
+                        <button type="button" class="plano-botao" data-plano-nome="Plano Básico (R$15,90/Mês)">Escolher Plano</button>
+                    </article>
+                </div>
+
+                <div class="planos-feedback" id="planos-feedback" role="status" aria-live="polite"></div>
+            </div>
+        </section>
+
         <!-- Avaliações -->
         <section class="avaliacoes">
             <div class="avaliacoes-topo">
@@ -304,6 +380,7 @@
 
             </div>
         </section>
+
 </main>
 
 <div class="chamada-footer">

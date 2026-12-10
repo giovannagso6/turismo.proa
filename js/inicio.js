@@ -117,3 +117,179 @@ carrossel.addEventListener("focusout", () => (parado = carrossel.matches(":hover
 
 marcar(0);
 reiniciar();
+
+// Nossos Planos
+(() => {
+  const secaoPlanos = document.getElementById("planos");
+  if (!secaoPlanos) return;
+
+  const abas = secaoPlanos.querySelectorAll(".plano-aba");
+  const cards = secaoPlanos.querySelectorAll(".plano-card");
+  const feedback = document.getElementById("planos-feedback");
+
+  const modalidades = {
+    planos: [
+      {
+        nome: "Plano Básico",
+        descricao: "Para quem busca as ferramentas essenciais.",
+        valor: "Gratuito",
+        periodo: "",
+        itens: [
+          "Texto Legal...",
+         
+        ],
+        cta: "Escolher Plano",
+      },
+      {
+        nome: "Plano Básico",
+        descricao: "Para quem busca as ferramentas mais essenciais ou teste de serviço.",
+        valor: "R$10,90",
+        periodo: "/Mês",
+        itens: [
+          "Texto Legal...",
+        
+        ],
+        cta: "Escolher Plano",
+      },
+      {
+        nome: "Plano Básico",
+        descricao: "Para quem busca as ferramentas mais essenciais, teste de serviço e guias personalizados.",
+        valor: "R$15,90",
+        periodo: "/Mês",
+        itens: [
+          "Texto Legal...",
+          
+        ],
+        cta: "Escolher Plano",
+      },
+    ],
+    avulso: [
+      {
+        nome: "Passeio Gratuito",
+        descricao: "Para quem deseja experimentar roteiros abertos e acessíveis pela cidade.",
+        valor: "Gratuito",
+        periodo: "",
+        itens: [
+          "Mapa de acessibilidade",
+          "Dicas de transporte",
+          "Pontos históricos",
+          "Salve seus favoritos",
+        ],
+        cta: "Escolher Avulso",
+      },
+      {
+        nome: "Passeio Guiado",
+        descricao: "Para quem busca um roteiro avulso completo com suporte dedicado.",
+        valor: "R$19,90",
+        periodo: "/Passeio",
+        itens: [
+          "Roteiro personalizado",
+          "Estimativa de custos",
+          "Guia de acessibilidade",
+          "Paradas gastronômicas",
+        ],
+        cta: "Escolher Avulso",
+      },
+      {
+        nome: "Experiência VIP",
+        descricao: "Para grupos e famílias que querem conforto.",
+        valor: "R$49,90",
+        periodo: "/Passeio",
+        itens: [
+          "Até 4 acompanhantes",
+          "Acessibilidade motora e visual",
+          "Agenda prioritária",
+          "Descontos em parceiros",
+          "Suporte prioritário",
+        ],
+        cta: "Escolher Avulso",
+      },
+    ],
+  };
+
+  let modalidadeAtual = "planos";
+
+  function atualizarCards(tipo) {
+    const lista = modalidades[tipo];
+    if (!lista) return;
+
+    modalidadeAtual = tipo;
+
+    abas.forEach((aba) => {
+      const ativa = aba.dataset.modalidade === tipo;
+      aba.classList.toggle("ativo", ativa);
+      aba.setAttribute("aria-pressed", String(ativa));
+    });
+
+    cards.forEach((card, indice) => {
+      const dados = lista[indice];
+      if (!dados) return;
+
+      const elNome = card.querySelector(".plano-nome");
+      const elDesc = card.querySelector(".plano-descricao");
+      const elValor = card.querySelector(".plano-valor");
+      const elPeriodo = card.querySelector(".plano-periodo");
+      const elLista = card.querySelector(".plano-lista");
+      const elBotao = card.querySelector(".plano-botao");
+
+      if (elNome) elNome.textContent = dados.nome;
+      if (elDesc) elDesc.textContent = dados.descricao;
+      if (elValor) elValor.textContent = dados.valor;
+      if (elPeriodo) {
+        elPeriodo.textContent = dados.periodo;
+        elPeriodo.hidden = !dados.periodo;
+      }
+
+      if (elLista) {
+        elLista.innerHTML = "";
+        dados.itens.forEach((texto) => {
+          const li = document.createElement("li");
+          li.innerHTML = '<i class="fa-solid fa-circle-check" aria-hidden="true"></i>';
+          const span = document.createElement("span");
+          span.textContent = texto;
+          li.appendChild(span);
+          elLista.appendChild(li);
+        });
+      }
+
+      if (elBotao) {
+        elBotao.textContent = dados.cta;
+        elBotao.dataset.planoNome = `${dados.nome} (${dados.valor}${dados.periodo})`;
+      }
+    });
+
+    if (feedback) {
+      feedback.classList.remove("visivel");
+    }
+  }
+
+  abas.forEach((aba) => {
+    aba.addEventListener("click", () => {
+      const tipo = aba.dataset.modalidade;
+      if (tipo && tipo !== modalidadeAtual) {
+        atualizarCards(tipo);
+      }
+    });
+  });
+
+  secaoPlanos.addEventListener("click", (evento) => {
+    const botao = evento.target.closest(".plano-botao");
+    if (!botao || !feedback) return;
+
+    const resumoPlano = botao.dataset.planoNome || "Plano selecionado";
+    localStorage.setItem("vivasp_plano_selecionado", resumoPlano);
+
+    feedback.innerHTML = "";
+    const mensagem = document.createElement("span");
+    mensagem.textContent = `Você selecionou: ${resumoPlano}.`;
+
+    const link = document.createElement("a");
+    link.href = "eventos.html";
+    link.className = "planos-feedback-link";
+    link.innerHTML = 'Continuar para eventos <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>';
+
+    feedback.appendChild(mensagem);
+    feedback.appendChild(link);
+    feedback.classList.add("visivel");
+  });
+})();
